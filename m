@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541063;
-	b=xI+Gr11xAFnNm6IWAihtXfXQEhrKxGb/Km7MsiQugIRLtAhWi0llUiiA79T56PCKQIyX
-	 tHhtleUXodAwo34kulNxYs5sQ5XgU4hWaAj0LDRIdA6O/GnaXIFIRzHH93qQsge/C2k5O
-	 ryfCuBrZE4G8IhvKo8x/LWSfn8Wn/BonwfwuHFtGs7QpBIoU7NMyLmUY2BqUsJn7aF3uO
-	 jtD6B+/0ZC/Tlp75BjDXMkSm4/gHP+A6Qe4UstdpDpUcJ72RkFhnMNvsy42eEUmI1WwoA
-	 96YgZqJ2QwmLJ3e0+zT5sYZ8zG37yV/W3HVAtLF02kkJFb+1PPVRWIMNJ27IGGlyzaQ==
+	t=1796541066;
+	b=aegZR2xk4sXEEDEwRcKq8MG6IXTikkhdVGkBZ0k9xapnRl9NdY/fXjoADjA6i8zXBnbN
+	 MW6El98GRpLCjg6pSaWc5SXfZmSgnAWW871m8B3GGX18vEezjIxtL/9jayNvtYMUDIW/y
+	 kKRyfRfglCUcU7JfxOdjStgiZxa+ITazjy1ox/YL7n3OY2W7vMB6a/SaUQUDB79J0xLGe
+	 kz1cqW2gE4NLAk/IcDIH1rQi0lKIdCrbOWeMoTdhv23SB9XAcv8vWXJ6tE9pt8F5b6Ukm
+	 ZguCMTlzBy8kAdgRNx84ctDxwYvmw2WdfDyyHyGK+qz9K43GiIAYbK4STaQYbQa13+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QoTAK0L4uQ0xvNbKkUH9EXskDTWVSvnUpg92OjNCHPk=;
-	b=s25+ddQCczMCkPdgnB5mKxeXaaq5y0/cw66IPaz6MWrxOD6XK7Dt6sPPpAt3B6VKz3cg
-	 +UlzObfsw0knl3CTvfrLOD/stB6sbZgaMaW2y41j+U3me1JvwcsT48v+5t7TiDtUGxSTH
-	 cRAu2ieKKpaNp1cryilM8bo/pptPUbpmRZPnLmtjuMOcGB6D/DYbI5poNNliWR/5UURgH
-	 SeSEY3Osfpg7tfVUys60OuxifUzUPcgyc5SMTnhzsVqt0H08sNaydDXS/IPaTfxld0bv1
-	 M47TRORdjanvLX6NuHf8SvPGQre0MlO4g+oQkzujzOa2Iv6cZ1Y5y+IEFgwWtI6p9og==
+	bh=hV8m+9+EV9kppYYdiVewruHqICFum1TW5b45QHGtG7g=;
+	b=IeTFZ9HRagHP9u4Qn8xnZA+i0cCT1JlCK/BO7+ig2AdY2hp4ymMRqLQFkliYao/m5qdz
+	 Zvw3EJKj9JdDC20xlmCGJ46d4mKJbKhuryhk5dtIago3JesYhbdcflJRpNW/Z4jspftIa
+	 vsmU1XBz/qRNweX31XhZ2RgPX80GknPz/UemfHCnY/N/S7osr40s+/GcVdr9VbRUuhDhg
+	 mO+zHTX6y5ROiPQPCV1lnL4NJWDnqD7ZyeIrjXXHDEKJ4W6MyTDgARgwF9hSty8PVKYu9
+	 xzwsik1wccAE4krm1Tn86GVGbsMIu/TMSm8EY4bXm+Su8Jgt8mlrk6kp8thCWqTMeXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghv4Rh6V;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojQXAEmL;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9090A606A330
-	for <ntb@lists.linux.dev>; Sun,  6 Dec 2026 07:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9090A606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9229E606A32F
+	for <ntb@lists.linux.dev>; Sun,  6 Dec 2026 07:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9229E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghv4Rh6V
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so19351135e9.2
-        for <ntb@lists.linux.dev>; Sat, 05 Dec 2026 23:11:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojQXAEmL
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so23174945e9.3
+        for <ntb@lists.linux.dev>; Sat, 05 Dec 2026 23:11:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796541062; x=1797145862; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796541065; x=1797145865; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QoTAK0L4uQ0xvNbKkUH9EXskDTWVSvnUpg92OjNCHPk=;
-        b=ghv4Rh6V73CBQQ01Hxcra0geQ7YE1EgqTmLgh8dmPg665tDr/soTs1pSRWMEaXKwv4
-         DX/sJAa0udrKfOUeRMdHtI1gFc3ZN1AXuP4SlqkJZjM89zX04n6ddeNujgaf34T5kzU9
-         iJ2k5fITzha5ayN5HXD7a9dteXlBbdMBVJrkV0cWepgikLV1iTe6F5LfCzd/YNK1hc4K
-         AECBWcabTivJZ3L4SQobWupBXpbG0oY63wqvsgq3Q2E1iacYmEeCgySi7aAwkXPQUt2L
-         eLRtjDykvu8XSix8GSyVsAORARr4vKdgSFLTcgbzN1/RiX9hctCRQOmnuB4rCnJyHVbc
-         uwUw==
+        bh=hV8m+9+EV9kppYYdiVewruHqICFum1TW5b45QHGtG7g=;
+        b=ojQXAEmLgePenFjC9qE4Kk4YUX+JfChV/1MO4R6tLWnMymLBfUpvn8ip1Jc2/dh3P2
+         yXEdFMkDj/V0l5ltjwE5Zm3VAd70rBRmqTEyJzon76tPZtA1PL9eXjn/agqodkuUTQT7
+         z0+muwfUQ4mWHuBtJCqukFBHnjvy2N4JWXd2rowiJlJLuDqMVq3A+56ISsOQDUDGZtm2
+         f4iUXImCB6W55slkAH1aJtbP1fq4lhSp3wXDZ3H/ss+lPX7DlavZr7pe/0RMuR+zAmOU
+         bwOmZYKaaQN4O/TPkhvNf4eN17Xk39lO+K8W484gkbjDTAZxdUy+PEThPVz0PioiaSBo
+         bL7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796541062; x=1797145862;
+        d=1e100.net; s=20260707; t=1796541065; x=1797145865;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QoTAK0L4uQ0xvNbKkUH9EXskDTWVSvnUpg92OjNCHPk=;
-        b=eqgC4nc0t4WV1cFm4wQeZ7zDaD39dLMf5Z15Ys1F5EDjPNL5gFDJvcf5+3imxxlMCW
-         0+RxcCyJuiC029W5I/iG4tXOm7TafBASYDXKsmn4owFJomE2TIpdju3+TbDTdouNmQN8
-         L+XEiDSY+IsYSkHeCYhoNgNabw0dyq2p5lEHgVxvEWTb/tYSAjCPx6rr03Y/af+hxV6w
-         vgPcYFx4OO7U1jaErtKBp02Dvje4eDQphgux9hXSEkmEV9HgHnD+IouiWywS3rQiEDJ7
-         K48Uz6+pcnaYV3L+cys7YVLVRQKOXo0wbFK7J3BPjdRm6pKJ+lgiS38CCi7R5NeQXIpE
-         iF3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEceUo9+oltQJ8Qxphig7pd5u0MFvZzAa+ynTVdU8/mxSLJ+SM6vMdcLbcROJMoIngW6+M=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+EI9FDS0IN+x1B6kingtCN8rSRhkIpa9RprE7AgT/dPJPLGpgH
-	pt27yen0PDtc/14PeG+s31XXWGm7xKyFCQvJiQFBLouB9u9+VvTKOtXE
-X-Gm-Gg: AZFdTZfvFo9wRamPCrOzEOgFWSWZerQtqdt3nbqoKCOiqXIypCbboKQ+BOtif/nqKhD
-	b5jORdFT+D00/IMq6fsDFD5AJU2j9cY0dTvVlZvQVhlS368T2R5z7mJa1fZQFiGnlVmS40n7OAR
-	34m5kkaQBir36+Hcyoscr21dLch/E4woSZT2CwOKeC4KO41EduOBGV5dgzH+C5LRdcKiCMIVA/E
-	tLmSm7mYcebQElrnyohET/VpTTbvKWgiLMHWbi/zyqiW27/2xaMlV90IsaYUaNsVTklIJceaKXN
-	nNOqNB/LGPzlEv4wtJk8i4s19DNW1lt2rQwQBcBs9y1GDBe9OBzDQLjARv8IP2eg1b4EvOJ2jRU
-	N7+R8kO+7RRZ1NBrB9uVVO8I9RpCGUd6IOzotRbuaWcqtufVZFsRcBC0zsvqN9rPHqQQ/zKkEnF
-	Enra0esamlGJwZiBCMtiQvCFw+DToZfjUuABRQAMPCaKUlWfumlfXen39CevJCWo3rYfZySvMbQ
-	i3UnDc/w9SBIehKa7erqJcKZ9fmBM0QBR2pEWYBLO3AhnFFxUawo+MHGhDUC9bEJhsVoNs1y54N
-	cMwyJcf+83v14eIS9XcFStwcgdcb+SpN1bFKea+qGdsP/Try03fvnJU87r28OyxIJwRKoewOUAZ
-	m43z6mLo4Zk1S1W9b/TpIPQeI2JvMsAEmCqcXy3EQTKtDEnfyVw9IENdNsYcyHZKVUGxF/YXkOa
-	LH2i9Hx7fHiLHi
-X-Received: by 2002:a05:600c:a4e:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bbeb879e53mr132530355e9.14.1796541061979;
-        Sat, 05 Dec 2026 23:11:01 -0800 (PST)
+        bh=hV8m+9+EV9kppYYdiVewruHqICFum1TW5b45QHGtG7g=;
+        b=VjzCbOD/Qfu9jH30S6SE8uwOrrRPe1aNC9nhb3Nbkn7+qzKZFJHrbvn7pccW6HE6JI
+         Cfs9CN971fXA5o7I+n23AubB6a75QA+FLCspVvR7hpWKyP5KjrXp3HXkX3+Qy3C5OLXU
+         widy+hX0uqXjdj8L+uPMouPnfhCavpQmtzKakZHLErLYpRUxYh84qAQfC9apMsg+ROsb
+         4oInEGnxdTXYAr2xIk+bR0n2z+Vipst/96+Uj+16U+oH3RXgwqFD6qcvsBX1FyCabhkJ
+         gAvNbqK25f6Msac5InbfGLcY0MGR78Y0pH8DHE6ZOKIT+suSctyhGjw7BlFHsTCKlMTG
+         hctA==
+X-Forwarded-Encrypted: i=1; AL+hErHpelak+skdu+yzKFUdOmMmtvNJM/UDglx6kGOcB5hfIGMKaxv/UgxzGM+TvGP9xClcetA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8dai5CtDtIU9AmV2ayy6n+EJej4xi/TuH4Oeu95HLgSgsBG1iR
+	FMqZ1mz3xi0+1HYeXMzj4UMK/yhfbxV5vL2HmCrpOimAv0+dA23xntm0
+X-Gm-Gg: AZFdTZeocaiyw5qIL2O/y/eZ29Unkswbl7iV4V1mlMeuGVINo5lXukz2a6KAj0HrrWo
+	YGmUC1186e4cxL018ufTx8icrUxmOpSzKxXGNww4lXAF7JqUBFOF7n9LdWewZpdtZvnXlgUzzd+
+	WOnm/RUZ0iFosgYltyeUfCsxfJbTyYHiqusv+xyqBHJdANz4ADv/lH/cWy5JCEFkhBaq36JxmBf
+	gqAfInj1JKqYMpX2quWTEKREMMRFBloB+Ozcl6YGvL2OH4t1XWyECicEeSz/MlXjIIk7z/pVD0G
+	VSHflLcxSZAGoWPtgwCk1PSDIKic7/HLrISlfjy42S/5aeMV2zP5VedW+huD8na5qnu4jHCm1HE
+	wbX/KQDKQfi5TnANK75MDtkHI5lfsekSfWEgV8fGeGiLgSYkhBbPy4GpM1MT546ZlnEJeTSuc/z
+	Z3oYXAM+vW0Qlok2BNq2tBWWyu6L7x8qmMKA4dvJvaBGq2H9/YxyoP7f7hIIESC4SHQo+UNsPJa
+	gai5EZZEzNYzPtdW+OM3aniezmHEeVvUih1MYSy8MWSC0TEkRlP7KgFApgCHbcweDRnZ3WaDlLt
+	ZPXZWR+d+KrH62dbI19dzUjTtDPo7j8Lp3PCBkIgC5bcjvjA/pjcUppFtFfEaqktomsg8zRhEmR
+	+Z0ItphEpKKK+uS25bBcK0rTJvLjYF3LY7Kcko3CmcDfpxfQP1ZvLKBFsN09GqPZq0qIRiYWNgf
+	x+pPCWec1v315Z
+X-Received: by 2002:a05:600c:4703:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bbeb8bf3efmr146338195e9.7.1796541064779;
+        Sat, 05 Dec 2026 23:11:04 -0800 (PST)
 Received: from localhost.localdomain ([31.223.101.75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17160desm93147895e9.2.2026.12.05.23.11.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17160desm93147895e9.2.2026.12.05.23.11.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:11:01 -0800 (PST)
+        Sat, 05 Dec 2026 23:11:04 -0800 (PST)
 From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 To: Jon Mason <jdmason@kudzu.us>,
 	Dave Jiang <dave.jiang@intel.com>,
@@ -90,9 +90,9 @@ Cc: Koichiro Den <den@valinux.co.jp>,
 	ntb@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-Subject: [RFC PATCH 2/3] NTB: ntb_transport: Retry link setup on a zero peer MW size
-Date: Sun,  6 Dec 2026 10:09:58 +0300
-Message-Id: <20261206070959.8519-3-kaynak.oguzhan0@gmail.com>
+Subject: [RFC PATCH 3/3] NTB: ntb_transport: Keep scratchpads in a cleanup before first link-up
+Date: Sun,  6 Dec 2026 10:09:59 +0300
+Message-Id: <20261206070959.8519-4-kaynak.oguzhan0@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
 References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
@@ -107,52 +107,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntb_transport_link_work() reads the peer's memory window sizes from the
-scratchpads and passes them to ntb_set_mw(), which returns -EINVAL for a
-zero size. link_work then frees the MWs and stops retrying, as it does
-for an allocation failure, so the link never comes up.
+ntb_transport_link_cleanup() clears our scratchpads, which hold what the
+peer writes for the link setup. Right after probe, the cleanup for the
+link-down seen at probe time can run while the peer is already writing
+them for the new link. If it clears them in the middle of the peer's
+writes and our link_work then writes ours, the peer reads ours, finishes
+its setup and does not write again; our link_work keeps reading an
+incomplete set and the link stays down.
 
-The peer writes VERSION last, but a link cleanup on our side clears all
-our scratchpads, and when that lands while the peer is writing them,
-VERSION can be set while a size is still zero. That is not a failure:
-retry the link setup, the peer writes the scratchpads again on its next
-try.
+In a cleanup work before the transport link has been up for the first
+time, keep the scratchpads, except QP_LINKS: a peer that stayed loaded
+may have set a bit in it for an earlier link, and it sets the bit again
+only after reading the information we write once the cleanup is done.
+After the first link-up a cleanup clears everything as before;
+ntb_transport_free() always does.
+
+This assumes the scratchpads hold nothing from an earlier link at probe
+time. That is normally true after our ntb_transport_free() or a device
+reset, but not after a crash or kexec; there the probe-time cleanup used
+to clear them.
 
 Seen with a test-only delay of the cleanup work on two KVM guests joined
-by an emulated NTB device (qemu-ntb), with only the previous patch
-applied: a trace showed VERSION read as set and the MW0 size as zero,
-after which link_work gave up. The next patch avoids the clear before
-the first link-up, but a cleanup after it still clears everything.
-A peer that reports a zero size for good now keeps link_work retrying
-instead of stopping it.
+by an emulated NTB device (qemu-ntb): traces showed the peer finishing
+its setup while our MW sizes stayed zero.
 
 Written with an AI coding assistant (Claude); not tested on NTB hardware.
 
-Fixes: 84f766855f61 ("ntb: stop link work when we do not have memory")
+Fixes: 7b4f2d3c3b82 ("NTB: No sleeping in interrupt context")
 Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 ---
- drivers/ntb/ntb_transport.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/ntb/ntb_transport.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-index 31c214d14..478f2f6a3 100644
+index 478f2f6a3..5734a7a84 100644
 --- a/drivers/ntb/ntb_transport.c
 +++ b/drivers/ntb/ntb_transport.c
-@@ -1172,6 +1172,14 @@ static void ntb_transport_link_work(struct work_struct *work)
+@@ -253,6 +253,8 @@ struct ntb_transport_ctx {
+ 	u64 msi_db_mask;
  
- 		dev_dbg(&pdev->dev, "Remote MW%d size = %#llx\n", i, val64);
+ 	atomic_t link_is_up;
++	/* The link has been up since probe (under link_event_lock) */
++	bool link_was_up;
+ 	/* Set on a link-down event, cleared when its cleanup runs */
+ 	atomic_t link_down_pending;
+ 	struct delayed_work link_work;
+@@ -1056,8 +1058,16 @@ static void ntb_transport_link_cleanup(struct ntb_transport_ctx *nt,
  
-+		/*
-+		 * A zero size is not a failure: a link cleanup on our side
-+		 * cleared the scratchpads while the peer was writing them.
-+		 * Retry; the peer writes them again on its next try.
-+		 */
-+		if (!val64)
-+			goto out;
-+
- 		rc = ntb_set_mw(nt, i, val64);
- 		if (rc)
- 			goto out1;
+ 	/* The scratchpad registers keep the values if the remote side
+ 	 * goes down, blast them now to give them a sane value the next
+-	 * time they are accessed
++	 * time they are accessed. Before the first link-up, keep the link
++	 * information the peer may already be writing for this link, but
++	 * clear QP_LINKS: a peer that stayed loaded may have set a bit in
++	 * it for an earlier link, and it sets it again only after reading
++	 * the information we write once this cleanup is done.
+ 	 */
++	if (for_event && !nt->link_was_up) {
++		ntb_spad_write(nt->ndev, QP_LINKS, 0);
++		return;
++	}
+ 	count = ntb_spad_count(nt->ndev);
+ 	for (i = 0; i < count; i++)
+ 		ntb_spad_write(nt->ndev, i, 0);
+@@ -1193,6 +1203,7 @@ static void ntb_transport_link_work(struct work_struct *work)
+ 	}
+ 
+ 	/* Publish the link only after every QP has been set up. */
++	nt->link_was_up = true;
+ 	atomic_set_release(&nt->link_is_up, true);
+ 
+ 	/*
 -- 
 2.34.1
 
