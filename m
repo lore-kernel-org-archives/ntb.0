@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796542359;
-	b=oc2CR1k0JHUOc3ST0CPZcnFL70ngrkwY3mnoYFZhiSoWjPfn3BaAiHcxNS0QI9Pu9ihy
-	 Eoi2lSbsZZwiRUJuklR6hGyO+0iOgeTEkqIa2BzMkDtYmlHsY8iA3T/x5FnxFg1Di9/j/
-	 LXxxI54vP9GYA3GXvpDCZez8AthOjpaOX1OLTedf7a4Zso+aeh7ughKKRofvyusRg4It/
-	 nK62hqV28C/PPD1sfNNWR7uJqvX7UjNvEVATNZv/KTM3I7+eZ26C3j/oAjY5Q9ix5FMmF
-	 y1adIumWJ5T+86Ds9Gc7Xv2azNrjhAGKPfPVfTUr3efmqw/TH4n3H4ffQEGjrMjFfyg==
+	t=1796542405;
+	b=YHlrNbSIacEgOI0gnOd449zM8t67T7bPlZ4W+NSjrVVH2Pjs33SfRamRkwJDjY8K7uQI
+	 8pwfyABONkD1dGFZ77fMGvgjlmBmV3lvt693AZIhh2bOw8xFarhQjRI/ShDYb3FagxoZA
+	 6Rm+DnLfqaZ2IyKObKxkuIXB00zUy93SJb8BGf9tpiHI6+jS/NcAjMwk5ahXlVL0Xb75A
+	 uolP6ou6PRdVS6z0i7qPdZJTV1yVuwVNjARr7+B8agzyHOuQM4MnNISq23CyA4UfPS4tV
+	 0Ar+mzmuTM+oF6PEVtwXphSoORqaWDNPET38iuiyi+Ymo2V+9iUcqSqfErQFxJ2mQuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796542359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542405;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3+x5WoEyOhpqWNpUkS95YtvOQjKEFi8ML19UnOqowoU=;
-	b=JbfFaMDwgOnvLuTlsxEYu3jCTubqwfW1AnmV4oXvMb38xMebJRN1HreEo3MacifEQ9Fh
-	 iHimRjQ0ubWatVYO/SM2pjCkNxR7WwJr8KvRJW6ilf/jX1pcPAWYgVl02H0qQWmfkzHQD
-	 MC+1pXvjnAD0+MOiel9mlCWYMDpvEkvLGYepQlBEMRQsTREYeR4ieXAZ8y9gSpOCcgl/b
-	 reJRsPFOcIkz5Y9AgeHB89T1Pg/aIe8Um8odnifyvjKxi+X8g0XWTkaxu9XN3Yql2GMDN
-	 xhzP6zWwaQWIHP1SQoAH/gKcQF82zfbYy431XHkuLHPXMWkAAyUlbjCrKpJcixfU04w==
+	bh=uJEyfo22TY7D9ES7ERVkWw0zwff/2f/8Rsvifp6fuyY=;
+	b=yBineFNlZ4kswMLXuEBfAjgb8pfj7VgcEOcajfwHVtcsed+doExINRsgfSUY0xLCn3zf
+	 tLbb0oO3EdbdmQEiw8OfLra7PcfJwv3kqBf17lKeIjqePXo61krI1TePjEXh4Cw0IKdEU
+	 p6RCLbqkCGSOdXZs7xfV3DBPWGeP0Pjn/9ryZhmrS8sMX3VLFthwjHYNrEmFjRPHQbox4
+	 Ex8zVxYvaU1U2dw0DtIAGydF6CapwBtFp4K7EVOB5oOqZlbudiPSaBmr7LdnL8pagApr7
+	 T8uheJrvAnIEzVHJbRu5zUf1PI8w7quspZYfbBbr1mqMouB4WbZFAh+kFJA5n4nVl3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyacpBlI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh6FZKWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7029606A31F
-	for <ntb@lists.linux.dev>; Sun,  6 Dec 2026 07:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28BC606A31F
+	for <ntb@lists.linux.dev>; Sun,  6 Dec 2026 07:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyacpBlI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B491F0092B;
-	Sun,  6 Dec 2026 07:32:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh6FZKWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37CA31F0092B;
+	Sun,  6 Dec 2026 07:33:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796542359;
-	bh=3+x5WoEyOhpqWNpUkS95YtvOQjKEFi8ML19UnOqowoU=;
+	s=k20260515; t=1796542405;
+	bh=uJEyfo22TY7D9ES7ERVkWw0zwff/2f/8Rsvifp6fuyY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TyacpBlINl9oBjJ327qcq+QLVCyYz1c0EuiCDDd4fE459sdjCmPMbm9HX/kpjEmrW
-	 TgPWIxaJK6Dmmyq+MxHncgGovweWVnSIz2F067A94vdNa/e6VGsdmkrrtM84UzdlAE
-	 W6h3adGBhanWel7PwVas05Ep4mPN5Cssybjxjq1S0Vd4HeXa3hiLbluOXMcW2XfHy2
-	 HRnRt9HQwpFXvCg6gqYSM9xhIbBquptSZ8MhLCSepCXCOBfZcD4U9UXqSwpMX9ToaQ
-	 OpuRXIqEv18RVFyjAIfkgOaPlb3uJekMrqurEoyZo1A8ld7ZVTk3NIJyUovU7BHRpR
-	 Wn90XvnwSCILA==
-Message-ID: <sashiko-outbox-252246@kernel.org>
+	b=Uh6FZKWtfVOdqT2pRDe5mHqkXL9H+/xR350aoX+P2Y8BUW5ffv1Z3dx9Y1pGSYCOa
+	 mP3DdTcFfoafxVypg02BPzqyrYvlRiXMy0gqu1lhTA4yS03BOzd+V4/qecbToy74XR
+	 L/FJdmvjW8aYNa/dWm32oiZIYD/fULiUM5Sws+UgN2QNFoCGHpVwC2dJqbgQfCJTSO
+	 N2bYnUbRTKtE54ZqqDLGVJ3kcbQEo+Z41gwRapW6WBKWSs/WRIFYpqY+6DvbMZT4M1
+	 TIIXsIn30+1GY/jimWGL3NpHwDNJa9WpMknWb/4oXROilmEVQgcw4BNxg/09FEDENb
+	 sWjg7tx5+F0Lg==
+Message-ID: <sashiko-outbox-252247@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/3] NTB: ntb_transport: Retry link setup on a zero
- peer MW size
+Subject: Re: [RFC PATCH 1/3] NTB: ntb_transport: Run a pending link cleanup
+ before the next link setup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oguzhan KAYNAK" <kaynak.oguzhan0@gmail.com>
 Cc: ntb@lists.linux.dev
-In-Reply-To: <20261206070959.8519-3-kaynak.oguzhan0@gmail.com>
+In-Reply-To: <20261206070959.8519-2-kaynak.oguzhan0@gmail.com>
 References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
- <20261206070959.8519-3-kaynak.oguzhan0@gmail.com>
+ <20261206070959.8519-2-kaynak.oguzhan0@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 07:32:38 +0000
+Date: Sun, 06 Dec 2026 07:33:24 +0000
 X-Mailing-List: ntb@lists.linux.dev
 List-Id: <ntb.lists.linux.dev>
 List-Post: <mailto:ntb@lists.linux.dev>
@@ -61,85 +61,99 @@ List-Unsubscribe: <mailto:ntb+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntb+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ntb: link setup livelock in ntb_transport_link_work() on zero
-  peer MW size
-- [Low] ntb: ntb_transport_link_work() leaves VERSION set on zero MW
-  size retry
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntb_transport: unsynchronized link_up check causes spurious
+  link teardown
 --
 
-commit a8fba74b998be95cc0493ee4cdfa68d6dd40c92d
+commit ff41587a6452a6a2bd40eda8955de637cc27dd31
 Author: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 
-NTB: ntb_transport: Retry link setup on a zero peer MW size
+NTB: ntb_transport: Run a pending link cleanup before the next link setup
 
-This commit makes ntb_transport_link_work() retry link setup when a peer's
-memory window size scratchpad reads as zero instead of passing zero to
-ntb_set_mw() and aborting.
+This commit adds a link_down_pending flag so that ntb_transport_link_work()
+defers link setup until a pending ntb_transport_link_cleanup() completes, a=
+nd
+has ntb_transport_link_cleanup_work() reschedule link_work if the hardware
+link is up.
 
 > diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-> index 31c214d147c4c..478f2f6a399f5 100644
+> index 3cf2d778bf925..31c214d147c4c 100644
 > --- a/drivers/ntb/ntb_transport.c
 > +++ b/drivers/ntb/ntb_transport.c
-> @@ -1172,6 +1172,14 @@ static void ntb_transport_link_work(struct work_st=
-ruct *work)
+
+[ ... ]
+
+> @@ -1057,17 +1068,27 @@ static void ntb_transport_link_cleanup_work(struc=
+t work_struct *work)
+>  	struct ntb_transport_ctx *nt =3D
+>  		container_of(work, struct ntb_transport_ctx, link_cleanup);
 > =20
->  		dev_dbg(&pdev->dev, "Remote MW%d size =3D %#llx\n", i, val64);
-> =20
-> +		/*
-> +		 * A zero size is not a failure: a link cleanup on our side
-> +		 * cleared the scratchpads while the peer was writing them.
-> +		 * Retry; the peer writes them again on its next try.
-> +		 */
-> +		if (!val64)
-> +			goto out;
+> -	ntb_transport_link_cleanup(nt);
+> +	ntb_transport_link_cleanup(nt, true);
 > +
->  		rc =3D ntb_set_mw(nt, i, val64);
->  		if (rc)
->  			goto out1;
+> +	/*
+> +	 * ntb_transport_link_work() does nothing while a cleanup is pending,
+> +	 * and the cleanup may have cancelled it: set the link up now if the
+> +	 * link came back.
+> +	 */
+> +	if (ntb_link_is_up(nt->ndev, NULL, NULL) =3D=3D 1)
+> +		schedule_delayed_work(&nt->link_work, 0);
+>  }
+> =20
+>  static void ntb_transport_event_callback(void *data)
+>  {
+>  	struct ntb_transport_ctx *nt =3D data;
+> =20
+> -	if (ntb_link_is_up(nt->ndev, NULL, NULL) =3D=3D 1)
+> +	if (ntb_link_is_up(nt->ndev, NULL, NULL) =3D=3D 1) {
+>  		schedule_delayed_work(&nt->link_work, 0);
+> -	else
+> +	} else {
+> +		atomic_set(&nt->link_down_pending, 1);
+>  		schedule_work(&nt->link_cleanup);
+> +	}
+>  }
 
 [Severity: Medium]
-Can this retry livelock forever if the peer has already brought its side of
-the link up?
+Can a delayed ntb_transport_event_callback() set link_down_pending after the
+link has already come up, tearing down a live link?
 
-ntb_transport_link_work() writes all local scratchpads including VERSION to
-the peer before reading its own.  During a link bounce, a local cleanup can
-zero MW0_SZ_HIGH/LOW after the peer writes them, while local link_work still
-publishes valid scratchpads to the peer:
+ntb_link_event() only holds ntb->ctx_lock around
+ntb_transport_event_callback(), which the link work items never take.  If
+CPU0 is delayed between reading ntb_link_is_up() =3D=3D 0 and setting
+link_down_pending while an earlier cleanup finishes:
 
-Host A                              Host B
-ntb_transport_link_cleanup()        ntb_transport_link_work()
-  clear VERSION..NUM_MWS            write A's MW0_SZ_HIGH/LOW
-  clear MW0_SZ_HIGH/LOW
-  schedule link_work
-ntb_transport_link_work()
-  write B's MW0_SZ..VERSION         write A's NUM_MWS, NUM_QPS, VERSION
-                                    read B's scratchpads (valid)
-                                    link_is_up =3D true; return
-  read A's VERSION..NUM_MWS
-  read A's MW0_SZ =3D=3D 0
-  goto out  <-- retries every 10 ms forever
+CPU0                              CPU1
+ntb_transport_event_callback()    ntb_transport_link_cleanup_work()
+  ntb_link_is_up() =3D=3D 0             ntb_transport_link_cleanup(nt, true)
+  /* delayed */                       atomic_xchg(&link_down_pending, 0)
+                                      ...
+                                  /* hardware link comes up */
+                                    ntb_link_is_up() =3D=3D 1
+                                    schedule_delayed_work(&link_work, 0)
+                                  ntb_transport_link_work()
+                                    link_down_pending =3D=3D 0, link_is_up =
+=3D=3D 0
+                                    /* completes handshake with peer */
+                                    atomic_set_release(&link_is_up, true)
+  atomic_set(&link_down_pending, 1)
+  schedule_work(&link_cleanup)    ntb_transport_link_cleanup_work()
+                                    ntb_transport_link_cleanup(nt, true)
+                                      /* tears down QPs/MWs, zeroes spads */
+                                        <-- spurious link teardown
 
-Once Host B sets link_is_up to true, it returns early from
-ntb_transport_link_work() and will never rewrite Host A's MW size
-scratchpads.  Host A then retries every 10 ms rewriting peer scratchpads
-over MMIO while the transport link never comes up.
+The second cleanup zeroes the local scratchpads and reschedules link_work,
+which then reads VERSION =3D=3D 0 and retries indefinitely while the peer s=
+till
+considers the link up and does not rewrite the scratchpads.  The transport
+link stays wedged until another hardware link-down occurs.
 
-[Severity: Low]
-Does jumping to out without clearing the local VERSION scratchpad allow a
-subsequent retry to read a torn 64-bit MW size?
-
-VERSION acts as a publication barrier for the two 32-bit writes to
-MW0_SZ_HIGH and MW0_SZ_LOW.  With VERSION left set, a later retry landing
-between those two writes on a peer with a > 4 GiB MW whose lower 32 bits are
-non-zero reads a non-zero truncated size ((u64)upper << 32).
-
-Passing that torn size to ntb_set_mw() either fails and aborts link_work, or
-if the allocation succeeds, causes ntb_transport_setup_qp_mw() to cast
-mw->xlat_size to unsigned int (yielding 0) and underflow rx_size.  Clearing
-local VERSION before jumping to out avoids reading a half-written size.
+Serializing the ntb_link_is_up() check and link_down_pending update against
+ntb_transport_link_cleanup_work() and ntb_transport_link_work() would close
+this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206070959.8519=
--1-kaynak.oguzhan0@gmail.com?part=3D2
+-1-kaynak.oguzhan0@gmail.com?part=3D1
