@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829957;
-	b=K5q4TNncUcgRZZQhmhZkgCY75QdY2mAbzwYJXJYyanibkzR+rjSw+z/VMA9AZZoeRZQE
-	 /8UuVig5E0qstVMVhNWrhv5K05FnqWhOQ7rQF3vy0QUuHZ++sCOp4q0Iy6UtpydAYJPrK
-	 K2aPmgiWje21XxRHLjHzYWO3TsXPlQSez9TWBtVa5OB4L6mEdPGAWJcomz7CYBQtC9Hmt
-	 xYBQFRJ2a07uh0ews3dwlg8dW2xj8Uto9ARSHQKCRBd1SYuA/TavlfYSYoFbS8dLh8Dmd
-	 2QLCWM3bfSTRIQ799DS7B5e46ZlRXCAEBs6H5jiQ8I6RoeEGS1+fuCip/UmYoLudqYA==
+	t=1796838784;
+	b=cu45CDczTl5ZcqHNgTu/qFL8SFxP0pKylI7wrCONCUCPMcZm0xJYbpSYi49+gzwVu9XF
+	 i/i813w8iMON2BnzsM7qYbOIYQGN26SDk/xbpzKGDGd/3UQQZCCrd+P0WJqbORrcmCbLw
+	 TIWO5PsTAd886i4J/pmMNA4JtBMZy8TtX7HsFUhQtD7O9O3VAIOHVMZGNdkOOYPq9x2XU
+	 MNlOPGysrKTDIug08pAxFBIE/aV8fGOFU/pN8cMp25TQOcJO+xSSUGIalOo3ddmtp9S8/
+	 bbzsxe2bTupmWufiTFqXusbs9zbe2kqbE0Vj+2jq05LvlmzhSbiIK4IExX1bg4w9knw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829957;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4che91ItMzU/QSMue8CIxswMJy0uGDJiA2KTSRqsSC8=;
-	b=mKpvnGE5ALjDZ+Ygsq4/MgAz0zbJn/Eb+i3XEuCSVsK9KxqAArufGNGY4Z6PnYzGEwI+
-	 yUvXG7SgEbghzJ0ihkEKgPsLVe6RqIPANhasu7NRjWh6HWC/PaNnWpS5z3tlylWcz4kRM
-	 KRDi1XwisudD287r2zgKXiQ1HpIHkqAJzsqszmYBZAPKu2DlexrOYSuYDwkRXDCUEAm7H
-	 bK/zMGkE5b7wwC7aJPMJiEiRSaju2Wp4pY1z7M0oF30sRE2AG+SkMPU5R8bkx29c0nRpO
-	 M5MrXGRUuB9THBldHcjl3RBlxnBTnfri4Tvz6nPsGY/+2fNTxQ2f/ZA5lL5AawmrABg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838784;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NG0GRJ+XYfTvGww8Ov3Nt3IEN93JkwGM98/RQfQl/vs=;
+	b=OKuvs0EE38Pzi6+Ub6waR4IQCR0dzPTjCkkip9EP16Ic8c+VZFMxE1tUzm+1slUgksB8
+	 ClpCFLi6wn9nu8WFd/I9o/Z9g/g+vIiS/EWvat7eKQNDhlwGT3lgcgg3HDEuzLNEnQumO
+	 1tpHtPvSQjnBJ9OC1AZJWmE5qDqTriaogjBz2zcb7hGJ1o6dpNlX0+Jp3fAVQ/J+0OVRB
+	 wSx0oo5j8uPTCAtMfUzHmd54oR7LaeBKwdQD1f1o6odoCrVMk1/kLHjW+vbIucW5hPM7x
+	 ittpWyHQ+Wi6ZYJ1oCbN/nGFkPt/AqRKhCAkIcvPD8X+jFTljD6IIkTwXQ0bVdC7cmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LWOOaiPc;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fMMbEzzT;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9143606A6B0
-	for <ntb@lists.linux.dev>; Wed,  9 Dec 2026 15:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9143606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8517E606A31A
+	for <ntb@lists.linux.dev>; Wed,  9 Dec 2026 17:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8517E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LWOOaiPc
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fMMbEzzT
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso8082395e9.0
+        for <ntb@lists.linux.dev>; Wed, 09 Dec 2026 09:53:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796829955; x=1828365955;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4che91ItMzU/QSMue8CIxswMJy0uGDJiA2KTSRqsSC8=;
-  b=LWOOaiPcrblELRiirfoksIf93rqR77LSioirtjlr88PKUyf8pvmQVHCE
-   GChbrzxqpkHsmiB9BWtqIYMy18NaD28MN2Ei4mQXV780xr5jVAWRhh9mx
-   JaxRhp5x7jVeyfd034bS8eJuiALdT99nA+ViP9M5leAv//WPRT4wnxSnw
-   cC4mvALXitYffdC1oi/MfDizolDt5hTZ8XOnaK9wuOxBN+BZXPHeKeZeL
-   2YNohSTCCwDKexugWk4VspMkGoyrrQLgnntxznO6VVQf6kZFqzzN8cCUZ
-   Wf42+swZv2zHM1obruo5/gMF444nth7/Xq3PosXaAWsth7mlmgN/zrsRx
-   g==;
-X-CSE-ConnectionGUID: QfU5EkNRTm+8cukTOtb4BQ==
-X-CSE-MsgGUID: NVta3iPLSbSlpUFSkc10bQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5727591"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5727591"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:25:54 -0800
-X-CSE-ConnectionGUID: FdU0YfSjRmO/lGJFY32Ahg==
-X-CSE-MsgGUID: ZmiOB3TzS7WXkTuYJSytYg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15102810"
-Received: from ssimmeri-mobl2.amr.corp.intel.com (HELO [10.125.108.244]) ([10.125.108.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:25:53 -0800
-Message-ID: <568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com>
-Date: Wed, 9 Dec 2026 08:25:52 -0700
+        d=gmail.com; s=20260707; t=1796838783; x=1797443583; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NG0GRJ+XYfTvGww8Ov3Nt3IEN93JkwGM98/RQfQl/vs=;
+        b=fMMbEzzTPoLimkcA2xsKgv85qE4dwnnFU3h0GAOywbemZ0kKuSJYX5ezI0f7YMi7Ly
+         1V9todUuU8eNI7PpPLLXrbJwOqNReEwdIRRoQt6Zjs2qXxl3E/QS7Pi+sKeuTwMR1QZW
+         murICfj4s5hHjnqmAT6sHKsUWFsU6fCUfdZIQISd7hthiTLd9gaZf84avn+rNmLo3Oxc
+         WH+pzyE7HNV2xTP4JH53EpTqBTJXiVc8z7SF5eempd1nni4wjsZuDHVx28voseGm7ar6
+         lQ1VYniR7PirQRzImEIGa8+Mxx5AXwfv5nRKb9ernfgkoB3OHp4wXOFEw4XpIUz2B45s
+         KDvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838783; x=1797443583;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NG0GRJ+XYfTvGww8Ov3Nt3IEN93JkwGM98/RQfQl/vs=;
+        b=dB/dOiaV/XFz3i+t35p3tErgmTULVW4rtHAVYWZUTfQL7qyz5I6EyB+T7PzS61fthF
+         6w/INEwWVG+RhKiGN9Py7PlXHfnFPe2Jgh5yIHBDdOEGQPcl0oufMg7+yM5mOUyEe/4/
+         8kQaGxphffYCIyJ9mNajeiG8i2UNwRR5Qi9gxwy6WLIsokKt2qSnnjEyxI5fuUlZ8iuq
+         zCqHCQTMGHWBLwdhRER5DrIWHliZ/ID+G0m8p2npj0N5YfdcToejbw/yiVrUZsQrfS2Q
+         r3iMsHHLGKzRiNlvT+Gody3a4KVNzRKWkT/F07+HPyH+g9UrOo8f8Fa3VLFtRglh/v60
+         vuzA==
+X-Forwarded-Encrypted: i=1; AL+hErEghSZYGo+5k5pSc1C+r6NpNQPxVSvmO2nNmWnqQBjWPb9Be3Y0va3T/iMVC0oNjJPm5h4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8x/b+0LZp7yPtHBNdCzHEpif+jbs3T8wqhr/iAhLmtpdiHYRFD
+	jXQ8lC122kX5D5db0NfTp0EexvlqTpJob1Rr36bWoH2Y6pUOuHrWrvyz
+X-Gm-Gg: AZFdTZfTVWiXestrZxl8yrihRqdA1a8ADJ2/gtM54CBm0P4rnqwbbMaH6MfQ2GsZfba
+	9zVdNAaYINLF40hymfr2KqocfCKDriiSTol+W+Elqe0Tu8lI2JeJ1vciv0RM4wXZzt4D/twVnur
+	cAFJ1DgG2j2oBIKzixrnB7poW6a4UGitmoTfGYzg+WUgHcMElhypMzxObVdg4pwi3Dqe7bf54SB
+	6h+9XOIzLt/e/p0oVcdJAhPzW9nCfnAwx1CDziqP5K9G5NSrhUVAKyKpKLFNFioMxv690Hlbc5+
+	7WmA/lOk6MBRmy65vtar+0mq1EZTK5vmpPN1rP1og5z8yElZGgTcPpkT8NaE196J4a/LHCj+vB+
+	GBSe8lqCXCnBem7wL/+JptkxBi3LveOAaB6tPu+7MIj9TunJA+qRxH8LJC69LMQ0PBF0h00y4b0
+	xp45yrPq1NeiA46DRe75PC6ZQmHuGkljLHtxBeHmLuTw0ZIpmjaZFnud6ia4S6cS1QYwRHXLyT1
+	UHPrGL39EaPsrHRpHhnz7/xesXGMrfrrzz7Cm87U8X2spsdg9/OQJqGC1TZRQqwukXuGctaWqMP
+	o3Vue4jNOo4N3x95/pYDQszPf5DQtbVL9ThFuI3HCNFRR1Ydz09/3WSS/L/OVJ5Ue5sWkpRBN49
+	PpW1lFaN10PTBgRlXmstFs03+ZsXYaKEDBYMuhWTtoN/LNSxyRtYmY9khTT2l0hNGJnyrEz3kj5
+	HDoKvtd1OnYUhs
+X-Received: by 2002:a05:600c:630f:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bc0ed4822cmr64234915e9.27.1796838782811;
+        Wed, 09 Dec 2026 09:53:02 -0800 (PST)
+Received: from localhost.localdomain ([31.223.101.75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff5277sm3496775e9.15.2026.12.09.09.53.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:53:02 -0800 (PST)
+From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+To: Dave Jiang <dave.jiang@intel.com>
+Cc: Koichiro Den <den@valinux.co.jp>,
+	Jon Mason <jdmason@kudzu.us>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	ntb@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/3] NTB: ntb_transport: Lost link-up after a late link cleanup
+Date: Wed,  9 Dec 2026 20:52:53 +0300
+Message-Id: <20261209175253.12896-1-kaynak.oguzhan0@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com>
+References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com> <axa_BkalxhmrR1nb@z790sl> <41bfe971-aed9-4147-be1d-22c33b8c9f82@intel.com> <aximxIOHIYGYMAWw@z790sl> <568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com>
 X-Mailing-List: ntb@lists.linux.dev
 List-Id: <ntb.lists.linux.dev>
 List-Post: <mailto:ntb@lists.linux.dev>
@@ -72,88 +104,31 @@ List-Unsubscribe: <mailto:ntb+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntb+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/3] NTB: ntb_transport: Lost link-up after a late
- link cleanup
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>, Jon Mason <jdmason@kudzu.us>,
- Allen Hubbe <allenbh@gmail.com>, Logan Gunthorpe <logang@deltatee.com>,
- Frank Li <Frank.Li@kernel.org>, ntb@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
- <axa_BkalxhmrR1nb@z790sl> <41bfe971-aed9-4147-be1d-22c33b8c9f82@intel.com>
- <aximxIOHIYGYMAWw@z790sl>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <aximxIOHIYGYMAWw@z790sl>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On 12/9/26 8:25 AM, Dave Jiang wrote:
+> Oguzhan, if you agree with this direction, feel free to take the
+> concept or patches and continue with it to upstream. Thanks!
 
+Thanks Dave and Koichiro for your valuable comments and guidance. One
+link work with the VERSION read-back looks right to me. Please consider
+my RFC withdrawn; I'll work on this.
 
-On 12/8/26 8:17 PM, Koichiro Den wrote:
-> On Mon, Dec 07, 2026 at 05:52:34PM -0700, Dave Jiang wrote:
->>
->>
->> On 12/7/26 7:25 AM, Koichiro Den wrote:
->>> On Sun, Dec 06, 2026 at 10:09:56AM +0300, Oguzhan KAYNAK wrote:
->>>> ntb_transport can stay link-down after both sides have loaded it. The
->>>> event at probe time sees the link down and queues link_cleanup; the
->>>> peer's link-up queues link_work; if the cleanup runs after that, it
->>>> either cancels link_work, or tears the new link down, or clears the
->>>> scratchpads while the peer writes them. In each case nothing sets the
->>>> link up again until the next link event.
->>>>
->>>> 1/3 orders the two works: link_work does nothing while a link-down's
->>>> cleanup is pending, and the cleanup queues link_work when it is done.
->>>> 2/3 retries link setup on a zero peer MW size instead of giving up.
->>>> 3/3 keeps the scratchpads (except QP_LINKS) in a cleanup before the
->>>> first link-up, so it does not clear what the peer is already writing
->>>> for this link.
->>>>
->>>> What this does not cover, and why it is an RFC: after the link has been
->>>> up, a cleanup still clears all scratchpads and can do so while the peer
->>>> rewrites them on a real bounce. The peer keeps retrying until it reads
->>>> ours, so with 1/3 and 2/3 it normally writes them again, but a clear
->>>> between its last write and its read would leave us with an incomplete
->>>> set; and a clear between the high and low halves of an MW size gives a
->>>> wrong non-zero size for windows of 4 GiB or more, which 2/3 does not
->>>> catch. I did not see either in testing. Also, 3/3 assumes the
->>>> scratchpads hold nothing from an earlier link at probe time, normally
->>>> true after our ntb_transport_free() or a device reset but not after a
->>>> crash or kexec. A clear at probe while the link is still down would
->>>> cover that, unless the peer can write them then. Closing all of this
->>>> seems to need a change to the handshake (a generation number, or
->>>> clearing on the link-down event itself); I would like to hear which
->>>> direction you prefer.
->>>
->>> FWIW, ideally I'd go with the generation number approach, but I suspect that
->>> would take a fair bit of rework around ntb_transport_link_work(). I wonder
->>> how much of v1 would carry over in that case.
->>> Anyhow I'd be interested to hear from Jon, Dave or Allen on this too.
->>
->> Thanks Oguzhan for digging into this, and for qemu-ntb. It made it
->> easy to try a few alternatives.
-> 
-> I've tried qemu-ntb locally after my last reply, too.
-> It's really nice that we can turn every odd case into regression tests as they
-> turn up. Thank you, Oguzhan!
-> 
->>
->> I think the root issue is that link-down and link-up go to two separate
->> work items that can run in either order. Rather than ordering them with
->> a flag, how about one link work that handles both?
-> 
-> I also wonderred about a single worker but never got as far as a patch.
-> https://lore.kernel.org/r/i3b4kyeuwyjssav2kne5uhxmltwl2bmug2weyfaujxtrwlkuox@ms6ozb55tmz5/
-> 
-> 053af2b3c6a1 looks good at first glance. Thanks for sharing the PoC :)
-> https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/commit/?h=ntb-linkup-poc&id=053af2b3c6a1
+I'll test the POC on qemu-ntb on top of v4, including one end running v4
+without the POC, and if that looks good, post it on top of Koichiro's v4
+unless he would rather fold it into a v5. I don't have NTB hardware, so
+tests of the read-back on real devices would help a lot.
 
-Thanks Koichiro for looking at this!
+Koichiro, separately I have a fix for a use-after-free of the MW buffer
+through qp->remote_rx_info. It points into that buffer, and
+ntb_transport_tx_free_entry() reads it without a lock from ntb_netdev's
+xmit, TX completion and tx_timer. When the link drops without a QP
+link-down message, the link-down cleanup frees the MW in ntb_free_mw()
+while one of those can still be reading it. 13/15 clears the pointer,
+but a reader that loaded it just before can still read the buffer
+after it is freed. The fix goes on top of your 12/15 and 13/15. Would
+you like to take it into a v5, or should I post it on its own on top of
+v4?
 
-Oguzhan, if you agree with this direction, feel free to take the concept or patches and continue with it to upstream. Thanks!
-
-DJ
-
-
+Thanks,
+Oguzhan
