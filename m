@@ -1,68 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006506;
-	b=kuvXzj/dNu2uHhwvkbIHXwh/R7bZ86cwssDSG+lxu72wYqhfIdKaM+ikzQBy65JqRLSZ
-	 JZwOnBRxQfwGcjnVJzi3MPJ7Cm8bbvfCAFKHi7RRSgjunFv3E+kDHwbI37cY2u+ujQyat
-	 0VQa4OA8jVjwL4oWmZRuZ606U52VhbtuiqxMEV37Db6XOdLCrhfsK2GwaGXBc0sLJavRc
-	 i8DK4M5e6N07rSu042xXkILU9NBBolxoXliHUDqIEZ/GKyclLtKSHa2ovAb9pX9K+RpF5
-	 NiFSlsdf6ReDJinM91Wyel0MQlD5K83VNAdldqHH/63hFgJGgeVdMw2/+C5gjyBYGdA==
+	t=1797007460;
+	b=mfTAlg30+uUj8kauFU/ca2YG2v3DLaltM7YmhkO7Cp4tT6M+VlkzLNwpZ7GL2ity4ODB
+	 NdozChl5o7zEEyI/dhWA+QtaR+CYhwPzLD3Chm11FkyBL5hm8JQZm4SyTHRtpIL6NtOc1
+	 gT4+r85y+5Q5OTXSqO6iECxR5L8nKVLlrAOGRmuLiUGNXHPgnmgNC8jNUt2HBlAVUHIzb
+	 YdVjaDQL6qenn2le4zkguTzRF7FHPp/rybScOqXeRbEiaN4r96z6G/5SHQ9Mzxwd+fqnW
+	 /O99IoC5NzFqRg76jco4Et4seL8rUbMTfI9iEllif27q/qCVE9WRo0Ww2eILxD7jqYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006506;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8Mn33PA/ftg92R5YDWnBxB7c9kdJpXSDMPwTIrZuoKQ=;
-	b=bNJKTD3XLbvJHaSbPAaaRNnmx2R3++x0ovSt6k1BNyfKZ7OF0XCTxTTw4yz4m3R6ewxC
-	 v+JRa6UKv+rCi+X/tPKSDA5RQw7yW80v1vwsWGzfCNyT6e8HMwxVY1+/RutQq1CZVENj+
-	 wDcjUs6jhwJa94DCcnGfmqLcXTH91vsizPy2YCRaYuftJmNFTnu8c8ATRm13bh7UhSY5E
-	 Bk+foKkd0qeX3Y2gtSgK0CQs5Hz2LTc376qBXUa6Uix/UUpO4CYFb5F4J7adqskXWdoR/
-	 nfy/p//roFu0OTLNMduz+FkqQAeGoUg9/sz3TuXDwen6ruAw/nUss9Cuf+mb3XBt/MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007460;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=02grEKlzyAMIUVHspVsHpF/UEsNWJyvkELFGq3x+JD4=;
+	b=Gx90RPCnlAA+H/fSA/zGF+io/+qmHuEhubEVCyQpyWT2sSUODHl4AniYZBzHOt11Mwhy
+	 KIG6IJJRJcBWLTlvRXkFhIKp3SgEnx9m4yhtE5OWdbsahpws3qBD/oNVo9YLNKLEHJJ3G
+	 d15N3cVzk8telvf3FjPhybYRx0fwwNWUbEQ8R8uQYF7W1pr5nS7mexnylJUuun2ZVgApr
+	 lQWbnBUT1j/JanbLxOPMiEAkqGfcHG1DnDnlLaKjOiTHuEXzjL79Ruj4+PkVWlvx6XUu5
+	 27oYD5rtf8r4KwO59t4vM9ZzSEGlV+x92L+apAFzwkKHsep04mI+zXnmI7imC6vE+Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpphuJkv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcBp+VBW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9AB606A331;
-	Fri, 11 Dec 2026 16:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E19B606A31A;
+	Fri, 11 Dec 2026 16:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpphuJkv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058C11F01562;
-	Fri, 11 Dec 2026 16:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcBp+VBW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30581F01563;
+	Fri, 11 Dec 2026 16:44:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006505;
-	bh=8Mn33PA/ftg92R5YDWnBxB7c9kdJpXSDMPwTIrZuoKQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CpphuJkv/zdJrpWqBzzUKSet1277uOK4dy0EIG3Af4jp3HDtMxdTDfddzorLOQW7J
-	 cREVEKh6vDe/SGcrhNwEZPvRrDRhYhgWw9RSTKUcKkXCtWtjPVFbTqTmDB8FGLaLtW
-	 4tGA/hXbxu0tXrFQKG2ZzWbCmwigLJHtTkkBZtbTUBbYGeNSZRXZpuXQmp0JIT/2QR
-	 CV1eeqHvPeQjoYbLR4t7tkcHDDAAeQFCOC8i0hqrsSKDz2Wo+nKQZqK3d4Ux93p+TR
-	 fZXNHNOHKEBiP9yVU3B7MjjTaT1DYdVYBzNcFa68N1aUn2aBeeRY0UMhrgnYNIUlZp
-	 TuDIyoptxWuFQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jon Mason <jdmason@kudzu.us>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Koichiro Den <den@valinux.co.jp>,
-	Ye Bin <yebin10@huawei.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	ntb@lists.linux.dev,
-	linux-pci@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
-Date: Fri, 11 Dec 2026 16:26:13 +0000
-Message-ID: <20261211162734.32596-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
+	s=k20260515; t=1797007459;
+	bh=02grEKlzyAMIUVHspVsHpF/UEsNWJyvkELFGq3x+JD4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=mcBp+VBWubMKwBv+AI8O0Z8s0zCpK9fgDecQbHjZuNExkjsYTT5BsMmeUC0VLmSdK
+	 0cKuWTRxJjCI0Gm4nZxzEV8fyrA7ZvJmu87XEO/k7VZ56rH/ne+qoTkOM/C+OkZ1DP
+	 1JbZ9ZcGYw5VBASCLfsiPrIiJo6NH4EBPm3qCwXlz1p6lZ343tdPRcZyyHR/wm+lHy
+	 aSsjmHNeeDp+qoOnJxvJtUxHYeQuahwXJWZrh5gaj5p7uVB1OKlMGysh0vaNmqppkf
+	 IAiqE+1TlREXAElbSsvQxDqkRn8jrhJykhYr2G9zYoAqHe+UvrQolLATn/zX2C1qT5
+	 n+PN46Rng+1Hg==
+Message-ID: <sashiko-outbox-264000@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 03/12] PCI: endpoint: pci-epf-ntb: Order cmd_handler
+ start and stop across both EPC interfaces
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, ntb@lists.linux.dev, linux-pci@vger.kernel.org
+In-Reply-To: <20261211162734.32596-4-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
+ <20261211162734.32596-4-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntb@lists.linux.dev
 List-Id: <ntb.lists.linux.dev>
 List-Post: <mailto:ntb@lists.linux.dev>
@@ -72,80 +60,66 @@ List-Unsubscribe: <mailto:ntb+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntb+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 16:44:19 +0000
 
-epf_ntb_bind() returns early without creating ntb->epc[] until both
-primary and secondary EPC interfaces are linked, and epf_ntb_unbind()
-is invoked each time either EPC interface is unlinked.  Unbinding when
-only one EPC was linked dereferences NULL ntb->epc[type], and unbinding
-the second EPC double-frees ntb_epc->reg and repeats teardown.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: endpoint: redundant cancel_delayed_work_sync() and stale
+  kernel-doc
+--
 
-Track completed bind state with ntb->is_bound, check ntb_epc for NULL
-in the cleanup helpers, and clear ntb_epc->reg after freeing space.
+commit c99a07c4ef4405c3ed00d5a8d552a9dda04c5909
+Author: Lee Jones <lee@kernel.org>
 
-Fixes: 8b821cf76150 ("PCI: endpoint: Add EP function driver to provide NTB functionality")
-Closes: https://sashiko.dev/#/bug/linux-44ad23c0-e3ee-4baf-9d39-899401cc5532
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pci/endpoint/functions/pci-epf-ntb.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across both EP=
+C interfaces
 
-diff --git a/drivers/pci/endpoint/functions/pci-epf-ntb.c b/drivers/pci/endpoint/functions/pci-epf-ntb.c
-index d918d050b68c..e50629839826 100644
---- a/drivers/pci/endpoint/functions/pci-epf-ntb.c
-+++ b/drivers/pci/endpoint/functions/pci-epf-ntb.c
-@@ -81,6 +81,7 @@ struct epf_ntb {
- 	u64 mws_size[MAX_MW];
- 	struct config_group group;
- 	struct epf_ntb_epc *epc[2];
-+	bool is_bound;
- };
- 
- #define to_epf_ntb(epf_group) container_of((epf_group), struct epf_ntb, group)
-@@ -958,9 +959,13 @@ static void epf_ntb_config_spad_bar_free(struct epf_ntb *ntb)
- 	epf = ntb->epf;
- 	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++) {
- 		ntb_epc = ntb->epc[type];
-+		if (!ntb_epc)
-+			continue;
- 		barno = ntb_epc->epf_ntb_bar[BAR_CONFIG];
--		if (ntb_epc->reg)
-+		if (ntb_epc->reg) {
- 			pci_epf_free_space(epf, ntb_epc->reg, barno, type);
-+			ntb_epc->reg = NULL;
-+		}
- 	}
- }
- 
-@@ -1753,6 +1758,8 @@ static void epf_ntb_epc_cleanup_interface(struct epf_ntb *ntb,
- 		return;
- 
- 	ntb_epc = ntb->epc[type];
-+	if (!ntb_epc)
-+		return;
- 	cancel_delayed_work_sync(&ntb_epc->cmd_handler);
- 	epf_ntb_db_mw_bar_cleanup(ntb, type);
- 	epf_ntb_peer_spad_bar_clear(ntb_epc);
-@@ -1863,6 +1870,7 @@ static int epf_ntb_bind(struct pci_epf *epf)
- 	}
- 
- 	epf_set_drvdata(epf, ntb);
-+	ntb->is_bound = true;
- 
- 	return 0;
- 
-@@ -1882,6 +1890,10 @@ static void epf_ntb_unbind(struct pci_epf *epf)
+This commit moves cmd_handler queuing out of epf_ntb_epc_init_interface()
+into epf_ntb_epc_init() after both EPC interfaces are initialized, and
+cancels cmd_handler on both interfaces in epf_ntb_epc_cleanup() before
+tearing down either interface.
+
+> diff --git a/drivers/pci/endpoint/functions/pci-epf-ntb.c b/drivers/pci/e=
+ndpoint/functions/pci-epf-ntb.c
+> index 39f22c5145c28..d918d050b68c1 100644
+> --- a/drivers/pci/endpoint/functions/pci-epf-ntb.c
+> +++ b/drivers/pci/endpoint/functions/pci-epf-ntb.c
+> @@ -1722,7 +1722,6 @@ static int epf_ntb_epc_init_interface(struct epf_nt=
+b *ntb,
+>  	}
+> =20
+>  	INIT_DELAYED_WORK(&ntb->epc[type]->cmd_handler, epf_ntb_cmd_handler);
+> -	queue_work(kpcintb_workqueue, &ntb->epc[type]->cmd_handler.work);
+> =20
+>  	return 0;
+> =20
+> @@ -1770,6 +1769,11 @@ static void epf_ntb_epc_cleanup(struct epf_ntb *nt=
+b)
+>  {
+>  	enum pci_epc_interface_type type;
+> =20
+> +	for (type =3D PRIMARY_INTERFACE; type <=3D SECONDARY_INTERFACE; type++)=
  {
- 	struct epf_ntb *ntb = epf_get_drvdata(epf);
- 
-+	if (!ntb->is_bound)
-+		return;
-+
-+	ntb->is_bound = false;
- 	epf_ntb_epc_cleanup(ntb);
- 	epf_ntb_config_spad_bar_free(ntb);
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+> +		if (ntb->epc[type])
+> +			cancel_delayed_work_sync(&ntb->epc[type]->cmd_handler);
+> +	}
+> +
+>  	for (type =3D PRIMARY_INTERFACE; type <=3D SECONDARY_INTERFACE; type++)
+>  		epf_ntb_epc_cleanup_interface(ntb, type);
+>  }
 
+[Severity: Low]
+Can the cancel_delayed_work_sync(&ntb_epc->cmd_handler) call in
+epf_ntb_epc_cleanup_interface() be removed now?
+
+Its only callers are epf_ntb_epc_cleanup(), which now cancels cmd_handler
+for both interfaces immediately beforehand, and the err_init_type path in
+epf_ntb_epc_init(), which runs before queue_work() is ever called.
+
+Also, the kernel-doc comment on epf_ntb_epc_init_interface() still states
+that it starts the workqueue to check for commands from the host, which no
+longer matches the implementation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211162734.3259=
+6-1-lee@kernel.org?part=3D3
