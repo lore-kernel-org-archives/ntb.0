@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006482;
-	b=SSwYFcfyJsMswcF9yqViHVRwacn6UJDjRWpSl9FPZZ5pNtyfEdB0LLl1pnHWKKys9acI
-	 +ORhllUE7/ZgVwDpyVZ+u9ceVBdHfYhdF3MFr7OYtBg6arjGdj+9JhotAOdqP3rtCB5lK
-	 mYq18jPWp1ZBZ6JilGRpU/syQxa48477EGqtqXURm4i1f2QjEJZfyGSkU/DDHrr1BmeEb
-	 OVV766W58PmOtUTCD+y5mp0z8vwTAkgTtNzdJ8pb2pQ6/cYvCZ6lHK7a6xbDqasDk+qp7
-	 Omu1ENLxNxGwKqyFKuXanf93EZFTkG4yTQ/2Os4kvBiH7Mec+9WSudJDAM+Kpw/bDQA==
+	t=1797006494;
+	b=DC8vEouGN9JayjsEYxSxfvI3dMZ7+/cJhhuqObOib7zYGQUWNCJhXBnOp8w9V6qwiUQP
+	 AK+DiD9rVCb3CySjoj2NTN7c5avOTgzaJMzV3KHhNZx95aXSvD0gB4pYNGwAs7XxuPCfO
+	 6RS5Ya9aF1E1QMI9ABUUsBMW5idO8ui8rvZvysn5P15fc6mmx2KyVSkZ3CAz3xSgumAdY
+	 kfxRUGmtigmVNvne6F5k0NG/lu2DP4Z08+RVH4KRadLJEkue4O93f3CiS+eQPjkTaTy+H
+	 X8BtW18DnaB9K3+02G2Pv+ZtMo5RllyCJk9JQF+d5CqchWhiJyOWNm1inudf9WbWAWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DCJVzgRGq2tXKYJomk2VqAWyzKaMy4yqU8+jf8drceA=;
-	b=BOE6vMuQdS+HE2/lUWuBPyBZM+ly7KI7MUq4Yb30qALPk97J7GoAUz+Y8mo+s39fulX4
-	 zB735wNO3JHcwbJ17B//fsFvpLjuJdqT0I8p93JP6TinTfGDElz91vhIyG74drlN/Cfw4
-	 YzIj4DmJLS/jrvtCdoACdQ6DflPIiphSvL1GfH8qMIJLukiOcqVwgWLCMoU2xABcUXh1y
-	 y82pEOx/Ijt4/OVtCMrd1xdIW0CihAKUdh/bd0Sqi5hEc0Ai0Y4aNDRvSwOAhwOeEtn/p
-	 tq+1a1ezAS2a4SFd1xWfntqzwTzchyz1ho7P3ujn10JJUQeYRbis5sMfFHFR9CMDKtw==
+	bh=vDGIWvkJf1vISbLxh/m9hYhnuh68bhw4tg52QFdI7K8=;
+	b=RHieztsXx9qN/S/lk0VM2sSdtwcxFr7Z7wtqEHZP9xmUUIB7tGFd6TJA7rFEZYrWaqDE
+	 juUv7/dbXnAAME19YQqJjNxhQjDCUuqzep5o97Tw0+O3pakvvrV3mrI5hoyRRYZXxlTNC
+	 mpn0MADB32fU23SuiJ/aF29p0ZprwR5O8wokIzXf90Qdmf86fJt+KdDf0m2udwW2Rlc/c
+	 RpAZwqaTHxac7E8LCLr+idLBHPiDv7inNDClktBUxFvW2ScQkHu9AHMtrwGXrXGDiJYk+
+	 /6IpKiKjcsor6ngjY8xKXN1Ar/HWrMPaWOvHY6lmING5rOjq/4vgETwNJgYPasag/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxBIkWJm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddzTYO5c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A86606A31D;
-	Fri, 11 Dec 2026 16:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDA8606A32F;
+	Fri, 11 Dec 2026 16:28:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxBIkWJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCEA1F01563;
-	Fri, 11 Dec 2026 16:27:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddzTYO5c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81D11F01564;
+	Fri, 11 Dec 2026 16:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006481;
-	bh=DCJVzgRGq2tXKYJomk2VqAWyzKaMy4yqU8+jf8drceA=;
+	s=k20260515; t=1797006493;
+	bh=vDGIWvkJf1vISbLxh/m9hYhnuh68bhw4tg52QFdI7K8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YxBIkWJmthrTiLwXu5Gz5U/yT3aPZyRXfxxRZKIXknhvFaq6JY/c/UyjQLhBiUOME
-	 Q0NfSAF42i6PEnLSrYNAQDbYqzi6KKlmau+w5pbrYNQdK81/WDSCfn+Chih0eDkWV2
-	 SxPvJ3heJ3LRwo8BsIEOtUsrPQdjnO46hObGEjxucH6NLhEMdTvvD6BN1Glvh4lTPD
-	 Tos1xLCX/ng61/V6lh3A8t0MWIMGjhdMqKYt9fJT855ZU9Ec2TZag+E0Nk2ZrTpUCD
-	 FhnTf1jx9EPJoAN8dtGBeU0QTmFqDfrE95x3yyu5XNutKZPAQ9xC0ft4qowidUWPYH
-	 M7dT2XLVO60zA==
+	b=ddzTYO5c7Hl61+BN34FROKS1k0+w5v9B7r/uNAzukmPB5fAfHGlCyKgjaymMShOCj
+	 rK34S3vhNSIk+2oBxNyKPa+Js34YwL6QGoxIrs9EOnpcaxd98hc2q0NjBdDqVxNlct
+	 cCbSnb6Eh5AuuKu01iPra9CgHA4nEz6uFLjGm+MHDLTJwBj6Q3q9T9hDc8PASEG8J4
+	 72sq93Z+nulLSuvxabssEhDcLZxuDvU0KjbzFh37te94ai5b75OGiO2+CvBBe+MEb+
+	 5DHegldj6qhKqRjfsV/j3G/Z3aLUa+hczXWYfMD+iKD51y8JjDCEGA/WIT4K2moh1U
+	 ABamXqgNFdhJg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jon Mason <jdmason@kudzu.us>,
@@ -50,13 +50,16 @@ To: lee@kernel.org,
 	Frank Li <Frank.Li@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Koichiro Den <den@valinux.co.jp>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Ye Bin <yebin10@huawei.com>,
 	ntb@lists.linux.dev,
 	linux-pci@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
-Date: Fri, 11 Dec 2026 16:26:11 +0000
-Message-ID: <20261211162734.32596-3-lee@kernel.org>
+Subject: [PATCH 03/12] PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across both EPC interfaces
+Date: Fri, 11 Dec 2026 16:26:12 +0000
+Message-ID: <20261211162734.32596-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
@@ -71,49 +74,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-epf_ntb_config_spad_bar_alloc() multiplies spad_count by 2 * sizeof(u32)
-and adds ctrl_size in 32-bit arithmetic without checking for overflow.
-A large configfs spad_count can wrap to a small allocation, causing
-subsequent writes to overflow the allocated BAR buffer.
+epf_ntb_epc_init_interface() queues cmd_handler for the primary
+interface before the secondary interface has been initialised, and
+epf_ntb_epc_cleanup() tears down the primary interface's BARs while the
+secondary interface's cmd_handler is still running and accessing the
+peer interface.
 
-Use check_mul_overflow() and check_add_overflow() before calling
-pci_epf_alloc_space().
+Queue cmd_handler only after both interfaces have been initialised in
+epf_ntb_epc_init(), and cancel cmd_handler on both interfaces before
+tearing down either interface in epf_ntb_epc_cleanup().
 
-Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
-Closes: https://sashiko.dev/#/bug/linux-4dcc4284-e8d4-4cbe-bff2-51af7d50e6b3
+Fixes: 8b821cf76150 ("PCI: endpoint: Add EP function driver to provide NTB functionality")
+Closes: https://sashiko.dev/#/bug/linux-d1200ff8-5e7d-4a30-a845-6fb489220d07
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pci/endpoint/functions/pci-epf-vntb.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/pci/endpoint/functions/pci-epf-ntb.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-index 5625a48b1a3a..0e07615325f6 100644
---- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
-+++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-@@ -513,7 +513,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
- 	u32 spad_size, ctrl_size;
- 	struct pci_epf *epf = ntb->epf;
- 	struct device *dev = &epf->dev;
--	u32 spad_count;
-+	u32 spad_count, total_size;
- 	void *base;
- 	int i;
- 	const struct pci_epc_features *epc_features = pci_epc_get_features(epf->epc,
-@@ -529,9 +529,11 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
- 			    ntb->db_count * PCI_MSIX_ENTRY_SIZE +
- 			    BITS_TO_U64(ntb->db_count) * sizeof(u64);
+diff --git a/drivers/pci/endpoint/functions/pci-epf-ntb.c b/drivers/pci/endpoint/functions/pci-epf-ntb.c
+index 39f22c5145c2..d918d050b68c 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-ntb.c
++++ b/drivers/pci/endpoint/functions/pci-epf-ntb.c
+@@ -1722,7 +1722,6 @@ static int epf_ntb_epc_init_interface(struct epf_ntb *ntb,
  	}
--	spad_size = 2 * spad_count * sizeof(u32);
-+	if (check_mul_overflow(spad_count, (u32)(2 * sizeof(u32)), &spad_size) ||
-+	    check_add_overflow(ctrl_size, spad_size, &total_size))
-+		return -EOVERFLOW;
  
--	base = pci_epf_alloc_space(epf, ctrl_size + spad_size,
-+	base = pci_epf_alloc_space(epf, total_size,
- 				   barno, epc_features, 0);
- 	if (!base) {
- 		dev_err(dev, "Config/Status/SPAD alloc region fail\n");
+ 	INIT_DELAYED_WORK(&ntb->epc[type]->cmd_handler, epf_ntb_cmd_handler);
+-	queue_work(kpcintb_workqueue, &ntb->epc[type]->cmd_handler.work);
+ 
+ 	return 0;
+ 
+@@ -1770,6 +1769,11 @@ static void epf_ntb_epc_cleanup(struct epf_ntb *ntb)
+ {
+ 	enum pci_epc_interface_type type;
+ 
++	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++) {
++		if (ntb->epc[type])
++			cancel_delayed_work_sync(&ntb->epc[type]->cmd_handler);
++	}
++
+ 	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++)
+ 		epf_ntb_epc_cleanup_interface(ntb, type);
+ }
+@@ -1798,6 +1802,9 @@ static int epf_ntb_epc_init(struct epf_ntb *ntb)
+ 		}
+ 	}
+ 
++	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++)
++		queue_work(kpcintb_workqueue, &ntb->epc[type]->cmd_handler.work);
++
+ 	return 0;
+ 
+ err_init_type:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
