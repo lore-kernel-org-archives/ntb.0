@@ -1,101 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179197;
-	b=NrmGvBwgtcmluqa+iW6VANP3K7WnEgAUas7XhA0hsNF2WkBe57u0ptHmjPi57W+hHieb
-	 LIrY/8I5Q+a4d+nv+b7dDOkUUygyOXVNhaNrfxdNAkOzR2GlwZGHt+ewrXCG3GTRGKTXu
-	 uV2QGBOJ+bvAIicEeYm+M5D3WzE478abMJZOAWtxcyiu3z/DnjPZgYvhd7qUc29mWICwt
-	 xOUntIVO8YztgUblpBVfd/s6pwIRpXhfwGV3QyjYVW8tmp1vbTwzCGxyiskO7WM4nwtul
-	 JCcyu4xteQaFhvLbZQiQFuw+YA+wHNv9zwRZkkyDqPeRKR7HH5X0Y75uva7nmCjS+yQ==
+	t=1797179206;
+	b=xRQT7oab7fhaFtZDbTx2Dygb9xgv/NcaCot7FcjyaY3Tk0LDBT+4CWA+VWnHxg4lGh0w
+	 VSR2CnsANqtwON1TJOBybLdusOGEYb4JyOPN7P4MxCWBEF4tcqzq4k+tYvtkPpNTlMP4Q
+	 YFAsPqNeZ8j6iFXKcn7ZagKglD506//pfCdMF6OntSemddGUneMYWz/QoDg4+3e6BrnBd
+	 ORwN009Ry36Cd8jWb+qyAtEfKSlpnFx1Su/aacI8OA5f4V/pzyjsfmTsEC6tfmrL66Q98
+	 OJHYDZiO7TBPKwmWFNrfuFmfYREwEXPJlL+/v2ZF+KO8xCvJSlFaAhX9TshorfTWU0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Pu9kcNlQ55o5/8brccg7+yaa5yfXnrwNO4BlEbjdvo8=;
-	b=R2lhT59VyRCTDePkq6+AIVE+3alezVopVFrCrT1ApCjKL4bp/ovVUfLLYSYZFg4kueLF
-	 z5LVRzI1o4xJHHXi6LFToUewFQtCm7rVpqZDfBHC4QOU1A1/T+KuYnCbhZz8d63rnPUmY
-	 ESluJDUPBEmWVn+/z7c6YCYtla3oLD+eyNQsQkPlNcqZ31RbXJrTjvQeOxomOLy/9iidN
-	 OATVT1cjX4slmJd4DubSiOVCLYVlbsRQgeHzg1adpznBxdaYY2DFV0wlXSAwjb36NgR6P
-	 OhrCgaeKJf5BQVGld6QKhMHEmkLPhJPcPLaoRhL+XtG7TOBZSFaAcgT7UBVUIW3m0gw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NZQkE1JcGDbWBanYB1IcBtGRcSXIHdUM/eJ8Hbn6yGU=;
+	b=aMw8ZvXflOZH1FaTD49SVix7bWmbP47NaGZSJX84Ag8LwIv0uSbAYDAA12y53v0H/99b
+	 /UlqnUGWvDxai0i3clKo2ZXRB4prOJHNtBuI76o1OaFDxnoyXDm31R0xFyPe+l/ahUNQD
+	 49Z3FTp0ndLWHOnOW20m9nCzUKdIbEUO3wgPxigbNIMPkzFaThwY7oiVt4b5i5DIpeE9m
+	 fxLuB07o0GG9oTUfFX4/ENfeKeXrd5bbTkKvU9rY/IHZod9t2fKdRlft7zMebQuRBceOq
+	 SZaA5ccQ/Kb2PfBd5AicvIV++L6fgsrD2D54QknR9F2z+msRshoqLJ9AjM2ln4mbj6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bg7OX+Zj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STjiVLzV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC249606A327;
-	Sun, 13 Dec 2026 16:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFE2606A31D;
+	Sun, 13 Dec 2026 16:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bg7OX+Zj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF5A1F01562;
-	Sun, 13 Dec 2026 16:26:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STjiVLzV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB531F01563;
+	Sun, 13 Dec 2026 16:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179197;
-	bh=Pu9kcNlQ55o5/8brccg7+yaa5yfXnrwNO4BlEbjdvo8=;
-	h=From:To:Cc:Subject:Date;
-	b=Bg7OX+ZjSVswHEbGWjiWN2qrnXmQjtifNCAvktWCditz7KYN5VvdhtY5vXE9KHN3g
-	 ZWOyg5BTTulRGIeSKSehlmW2M11QB7kxL2gA032ekEMFfMVkaezgHbd29QyeyBdGuQ
-	 39kw/xxnKyGEXSqxFalZLU0UDFxZxRnuOg29VxKQ6dKWzS3MmDb1/TMDn1hK8EzH68
-	 gpfAP/ujXpKyqrfMaxjB7/Nq30WiFN+QVeiljr+PborEBKxHv7jEnU3r5dxV3VjAyZ
-	 H19ZLQiMMGf+Q/ldKbzGURz0UzIF/YnFDx2rYtjf/wEYMrnnn0IruFEzgVRAPrr5hg
-	 iaXvADeKywrUQ==
+	s=k20260515; t=1797179206;
+	bh=NZQkE1JcGDbWBanYB1IcBtGRcSXIHdUM/eJ8Hbn6yGU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=STjiVLzVfFC6ctu5mZdV4/Fh28OHAeuTppv5UQX034zNsumUUg5qOo6pex8khTiU5
+	 iY4LhUk4ZeOJbWaK3tVmvKeu8vtM+gAc7YIdfXzawcQlZf5zG5hpaxGlIVeabDHQWe
+	 TrJT6FNFaVb+rsrQ3wD7NtKfBEuSiyJPCwmOuf2EIvZJD5QM5YHDhPhNQdpFH6RaTs
+	 DDC4k47Kx4kW+SlNDrNkSCXQxCF6BXt6GKHVnXqkqxKGuAIZkxNhDA5aURCTpJ0qun
+	 c6hVfy1If5E0c8jN9HFGx/6vwOzxvJKmzeoLCHeEpT2o+lT84r/XbVgWbvdXSaKh4w
+	 0b0yjFVLEdgFQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Allen Hubbe <allenbh@gmail.com>,
-	Alyssa Rosenzweig <alyssa@rosenzweig.io>,
-	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Dexuan Cui <decui@microsoft.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Honghui Zhang <honghui.zhang@mediatek.com>,
-	imx@lists.linux.dev,
-	Jake Oshins <jakeo@microsoft.com>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Jon Derrick <jonathan.derrick@intel.com>,
 	Jon Mason <jdmason@kudzu.us>,
-	Jonathan Derrick <jonathan.derrick@linux.dev>,
-	Keith Busch <kbusch@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Koichiro Den <den@valinux.co.jp>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Mark Kettenis <kettenis@openbsd.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Koichiro Den <den@valinux.co.jp>,
 	ntb@lists.linux.dev,
-	Rob Herring <robh@kernel.org>,
-	Roy Zang <roy.zang@nxp.com>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Somnath Kotur <somnath.kotur@broadcom.com>,
-	Sunil Muthuswamy <sunilmut@microsoft.com>,
-	Szymon Durawa <szymon.durawa@linux.intel.com>,
-	Van Tassell <Eric.VanTassell@amd.com>,
-	Wei Huang <wei.huang2@amd.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Ye Bin <yebin10@huawei.com>
-Subject: [PATCH v2 00/11] PCI: Fix IRQ domain, endpoint lifecycle, overflow, and teardown bugs
-Date: Sun, 13 Dec 2026 16:24:56 +0000
-Message-ID: <20261213162627.3282537-1-lee@kernel.org>
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 01/11] PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and bounds-check scratchpad index
+Date: Sun, 13 Dec 2026 16:24:57 +0000
+Message-ID: <20261213162627.3282537-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
+References: <20261213162627.3282537-1-lee@kernel.org>
 X-Mailing-List: ntb@lists.linux.dev
 List-Id: <ntb.lists.linux.dev>
 List-Post: <mailto:ntb@lists.linux.dev>
@@ -105,114 +69,115 @@ List-Unsubscribe: <mailto:ntb+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntb+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+The vntb scratchpad accessors read spad_offset and spad_count back from
+the host-writable BAR control structure ntb->reg and do not validate
+idx against spad_count.  A malicious or buggy host can corrupt
+spad_offset or spad_count to trigger out-of-bounds MMIO reads and
+writes in the endpoint kernel.
 
-This series addresses eleven Critical and High severity reports across
-PCI core, host controller, and endpoint function drivers, rebased onto
-linux-next.  The fixes cover scratchpad bounds and BAR allocation
-overflow in pci-epf-vntb, cmd_handler ordering and unbind guards in
-pci-epf-ntb, hwirq teardown in pci-hyperv, unsigned index checks in
-PCI/TPH, OF phandle parsing in layerscape, MSI chained handler
-synchronisation in pcie-designware-host, MSI parent IRQ domain error
-unwind in pcie-apple, port IRQ teardown in pcie-mediatek, and MSI-X/SRCU
-teardown order in vmd.
+Store spad_offset in kernel-private struct epf_ntb alongside
+spad_count, read both values from ntb instead of ntb->reg, and validate
+idx against ntb->spad_count.
+
+Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
+Closes: https://sashiko.dev/#/bug/linux-61194199-b0b2-45ef-945c-7fb07017d4d8
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto latest linux-next
- - Drop pcie-dw-rockchip patch (already fixed upstream in commit
-   cc744aa829fa ("PCI: rockchip-dw: Fix potential stale INTx handler on
-   probe failure"))
- - pci-epf-ntb (patch 3): remove redundant cancel_delayed_work_sync() in
-   epf_ntb_epc_cleanup_interface() and update stale kernel-doc on
-   epf_ntb_epc_init_interface()
- - PCI: hv (patch 5): fold Reviewed-by and Tested-by from Michael Kelley
- - pcie-apple (patch 9): store msi_domain in struct apple_pcie and call
-   irq_domain_remove() explicitly only on pci_host_common_init() failure
-   rather than via devm, keeping older Stable trees safe from unload UAF
+ - Rebase onto latest linux-next (no functional change)
 
-Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-Cc: Allen Hubbe <allenbh@gmail.com>
-Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
-Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Dave Jiang <dave.jiang@intel.com>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: Frank Li <Frank.Li@kernel.org>
-Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Honghui Zhang <honghui.zhang@mediatek.com>
-Cc: imx@lists.linux.dev
-Cc: Jake Oshins <jakeo@microsoft.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>
-Cc: Jon Derrick <jonathan.derrick@intel.com>
-Cc: Jon Mason <jdmason@kudzu.us>
-Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
-Cc: Keith Busch <kbusch@kernel.org>
-Cc: Kishon Vijay Abraham I <kishon@kernel.org>
-Cc: Koichiro Den <den@valinux.co.jp>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-hyperv@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: linux-pci@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>
-Cc: Mark Kettenis <kettenis@openbsd.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Michael Kelley <mhklinux@outlook.com>
-Cc: Minghuan Lian <minghuan.Lian@nxp.com>
-Cc: Mingkai Hu <mingkai.hu@nxp.com>
-Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
-Cc: ntb@lists.linux.dev
-Cc: Rob Herring <robh@kernel.org>
-Cc: Roy Zang <roy.zang@nxp.com>
-Cc: Ryder Lee <ryder.lee@mediatek.com>
-Cc: Somnath Kotur <somnath.kotur@broadcom.com>
-Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
-Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
-Cc: Van Tassell <Eric.VanTassell@amd.com>
-Cc: Wei Huang <wei.huang2@amd.com>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Ye Bin <yebin10@huawei.com>
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-Lee Jones (11):
-  PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and
-    bounds-check scratchpad index
-  PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad
-    BAR allocation
-  PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across
-    both EPC interfaces
-  PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or
-    duplicate unbinds
-  PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on
-    error
-  PCI/TPH: Use unsigned index in write_tag_to_st_table()
-  PCI: layerscape: Read populated phandle argument instead of
-    uninitialised stack slot
-  PCI: dwc: Synchronise in-flight MSI handlers after clearing chained
-    handlers
-  PCI: apple: Remove MSI parent IRQ domain on probe failure
-  PCI: mediatek: Tear down port IRQs and domains on probe failure
-  PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
-
- drivers/pci/controller/dwc/pci-layerscape.c   |  6 +--
- .../pci/controller/dwc/pcie-designware-host.c | 13 +++++-
- drivers/pci/controller/pci-hyperv.c           | 23 ++++++----
- drivers/pci/controller/pcie-apple.c           | 11 ++++-
- drivers/pci/controller/pcie-mediatek.c        | 41 ++++++++++++------
- drivers/pci/controller/vmd.c                  | 20 +++++++--
- drivers/pci/endpoint/functions/pci-epf-ntb.c  | 28 +++++++++---
- drivers/pci/endpoint/functions/pci-epf-vntb.c | 43 ++++++++++++-------
- drivers/pci/tph.c                             |  5 ++-
- 9 files changed, 136 insertions(+), 54 deletions(-)
-
+diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+index 1c34aae52fdb..5625a48b1a3a 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
++++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+@@ -160,6 +160,7 @@ struct epf_ntb {
+ 	 */
+ 	bool msi_doorbell;
+ 	u32 spad_size;
++	u32 spad_offset;
+ 	u32 msix_table_offset;
+ 
+ 	enum pci_barno epf_ntb_bar[VNTB_BAR_NUM];
+@@ -541,6 +542,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 
+ 	ctrl = ntb->reg;
+ 	ctrl->spad_offset = ctrl_size;
++	ntb->spad_offset = ctrl_size;
+ 
+ 	ctrl->spad_count = spad_count;
+ 	ctrl->num_mws = ntb->num_mws;
+@@ -1565,21 +1567,26 @@ static int vntb_epf_link_enable(struct ntb_dev *ntb,
+ static u32 vntb_epf_spad_read(struct ntb_dev *ndev, int idx)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	int off = ntb->reg->spad_offset, ct = ntb->reg->spad_count * sizeof(u32);
+-	u32 val;
++	u32 off = ntb->spad_offset;
++	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
+-	val = readl(base + off + ct + idx * sizeof(u32));
+-	return val;
++	if (idx < 0 || idx >= ntb->spad_count)
++		return 0;
++
++	return readl(base + off + ct + idx * sizeof(u32));
+ }
+ 
+ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset, ct = ctrl->spad_count * sizeof(u32);
++	u32 off = ntb->spad_offset;
++	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
++	if (idx < 0 || idx >= ntb->spad_count)
++		return -EINVAL;
++
+ 	writel(val, base + off + ct + idx * sizeof(u32));
+ 	return 0;
+ }
+@@ -1587,22 +1594,24 @@ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
+ static u32 vntb_epf_peer_spad_read(struct ntb_dev *ndev, int pidx, int idx)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset;
++	u32 off = ntb->spad_offset;
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+-	u32 val;
+ 
+-	val = readl(base + off + idx * sizeof(u32));
+-	return val;
++	if (idx < 0 || idx >= ntb->spad_count)
++		return 0;
++
++	return readl(base + off + idx * sizeof(u32));
+ }
+ 
+ static int vntb_epf_peer_spad_write(struct ntb_dev *ndev, int pidx, int idx, u32 val)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset;
++	u32 off = ntb->spad_offset;
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
++	if (idx < 0 || idx >= ntb->spad_count)
++		return -EINVAL;
++
+ 	writel(val, base + off + idx * sizeof(u32));
+ 	return 0;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
