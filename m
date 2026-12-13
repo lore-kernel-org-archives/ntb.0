@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179206;
-	b=xRQT7oab7fhaFtZDbTx2Dygb9xgv/NcaCot7FcjyaY3Tk0LDBT+4CWA+VWnHxg4lGh0w
-	 VSR2CnsANqtwON1TJOBybLdusOGEYb4JyOPN7P4MxCWBEF4tcqzq4k+tYvtkPpNTlMP4Q
-	 YFAsPqNeZ8j6iFXKcn7ZagKglD506//pfCdMF6OntSemddGUneMYWz/QoDg4+3e6BrnBd
-	 ORwN009Ry36Cd8jWb+qyAtEfKSlpnFx1Su/aacI8OA5f4V/pzyjsfmTsEC6tfmrL66Q98
-	 OJHYDZiO7TBPKwmWFNrfuFmfYREwEXPJlL+/v2ZF+KO8xCvJSlFaAhX9TshorfTWU0A==
+	t=1797179216;
+	b=Tn2Y0zKIaRc535geiDCL3D9u+C7pDV6nWx7pUJMLn/MynG046SCqTMr9F+jMMAIgUdLN
+	 ozLmmVqlr5mlDJ2foP9cedQ69e0+gIj2Zm1nIpkBkPd9jWh6of3swMlydq+rFX3KRkjtw
+	 B/xn5m9OCjSNiCk43WNu0jIXC1oPjkjl1YQTucAOVv0KLa0AWyH6lBWURBPAexsJRXNxg
+	 0VS6Ts87neRYaGsb+6no0RfnEkdmb1A49uYD00sROOPYCBw064Nbj8eYH3OJbWbL2VNHv
+	 LOLElB9F1opbNy5ohWbwaUhEoXsBGfSds86pREO3SRplfHBeB4MQdbK8Bl0lLo62jbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NZQkE1JcGDbWBanYB1IcBtGRcSXIHdUM/eJ8Hbn6yGU=;
-	b=aMw8ZvXflOZH1FaTD49SVix7bWmbP47NaGZSJX84Ag8LwIv0uSbAYDAA12y53v0H/99b
-	 /UlqnUGWvDxai0i3clKo2ZXRB4prOJHNtBuI76o1OaFDxnoyXDm31R0xFyPe+l/ahUNQD
-	 49Z3FTp0ndLWHOnOW20m9nCzUKdIbEUO3wgPxigbNIMPkzFaThwY7oiVt4b5i5DIpeE9m
-	 fxLuB07o0GG9oTUfFX4/ENfeKeXrd5bbTkKvU9rY/IHZod9t2fKdRlft7zMebQuRBceOq
-	 SZaA5ccQ/Kb2PfBd5AicvIV++L6fgsrD2D54QknR9F2z+msRshoqLJ9AjM2ln4mbj6g==
+	bh=JSBQ3pJaAjD+pAbJMLfs58zhwI3ZXSlhG6HZbJ+eBuo=;
+	b=eEL/X4M1K8SWI7YQUSSWFY4TCAACbVp6+CmeF4a8lstgbnwMb8YRQQNu9+wdTmFgN+4F
+	 nkhP+i79H22/CBCU+GfzXkCF69FNfDfS5ramvM3M9ZN4001xgTiiK6EfXL7a6NBRxU9b1
+	 IX8Z6ua2cyiEIK3t2bKlApFedsDEKwYmNdJ23FZTtxBbResKKb4J+GRm9+HwuNrXcvhZ7
+	 x+RexN7wQBJIM+aWBVA448Fyg1jAEujeBVUkm4+MCfg6pQduj99aMQifatS3fWeiUWc1o
+	 wA8yPIxEWKOx5cAn4xHDpHx2/B+L49WkoK9dBf65BQNwT0GEsxE5IxTXkdsmVkSmnJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STjiVLzV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7CwQVhy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFE2606A31D;
-	Sun, 13 Dec 2026 16:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89567606A327;
+	Sun, 13 Dec 2026 16:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STjiVLzV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB531F01563;
-	Sun, 13 Dec 2026 16:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7CwQVhy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2E91F01562;
+	Sun, 13 Dec 2026 16:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179206;
-	bh=NZQkE1JcGDbWBanYB1IcBtGRcSXIHdUM/eJ8Hbn6yGU=;
+	s=k20260515; t=1797179216;
+	bh=JSBQ3pJaAjD+pAbJMLfs58zhwI3ZXSlhG6HZbJ+eBuo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=STjiVLzVfFC6ctu5mZdV4/Fh28OHAeuTppv5UQX034zNsumUUg5qOo6pex8khTiU5
-	 iY4LhUk4ZeOJbWaK3tVmvKeu8vtM+gAc7YIdfXzawcQlZf5zG5hpaxGlIVeabDHQWe
-	 TrJT6FNFaVb+rsrQ3wD7NtKfBEuSiyJPCwmOuf2EIvZJD5QM5YHDhPhNQdpFH6RaTs
-	 DDC4k47Kx4kW+SlNDrNkSCXQxCF6BXt6GKHVnXqkqxKGuAIZkxNhDA5aURCTpJ0qun
-	 c6hVfy1If5E0c8jN9HFGx/6vwOzxvJKmzeoLCHeEpT2o+lT84r/XbVgWbvdXSaKh4w
-	 0b0yjFVLEdgFQ==
+	b=Q7CwQVhyIh0C2DmtvjGynXDBF99gOD7AIaJcVfCNd95gxW1zl678tnVLlu0Hcgw4v
+	 TWTfxJFFueytb4hrnhGqfZcpvzitfFODeejGCpMnPaZF9xUhe/FaHadPB2yYsQidtP
+	 klxBkxVnjesjv5GfKSXdi/wF+GuIpQqapVu0AaL374bH9Z4BFg5Qe1kN4FMR6UEifj
+	 CRXLc2mJjWq9nZZLpeLzPLH0lVtsErJH7a5WHQOvW9ofnWKefaZaXYmVH2s0nQw3Yf
+	 zkrhG95WStoHv3QvA3vtOfAhNOjKQr3wdgYhCFesDdi6GArpSLxK3QTAi84WvoCDbq
+	 U71yOvvDGEeDw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jon Mason <jdmason@kudzu.us>,
@@ -54,9 +54,9 @@ To: lee@kernel.org,
 	linux-pci@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 01/11] PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and bounds-check scratchpad index
-Date: Sun, 13 Dec 2026 16:24:57 +0000
-Message-ID: <20261213162627.3282537-2-lee@kernel.org>
+Subject: [PATCH v2 02/11] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
+Date: Sun, 13 Dec 2026 16:24:58 +0000
+Message-ID: <20261213162627.3282537-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
 References: <20261213162627.3282537-1-lee@kernel.org>
@@ -71,18 +71,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The vntb scratchpad accessors read spad_offset and spad_count back from
-the host-writable BAR control structure ntb->reg and do not validate
-idx against spad_count.  A malicious or buggy host can corrupt
-spad_offset or spad_count to trigger out-of-bounds MMIO reads and
-writes in the endpoint kernel.
+epf_ntb_config_spad_bar_alloc() multiplies spad_count by 2 * sizeof(u32)
+and adds ctrl_size in 32-bit arithmetic without checking for overflow.
+A large configfs spad_count can wrap to a small allocation, causing
+subsequent writes to overflow the allocated BAR buffer.
 
-Store spad_offset in kernel-private struct epf_ntb alongside
-spad_count, read both values from ntb instead of ntb->reg, and validate
-idx against ntb->spad_count.
+Use check_mul_overflow() and check_add_overflow() before calling
+pci_epf_alloc_space().
 
 Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
-Closes: https://sashiko.dev/#/bug/linux-61194199-b0b2-45ef-945c-7fb07017d4d8
+Closes: https://sashiko.dev/#/bug/linux-4dcc4284-e8d4-4cbe-bff2-51af7d50e6b3
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -90,94 +88,36 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/pci/endpoint/functions/pci-epf-vntb.c | 35 ++++++++++++-------
- 1 file changed, 22 insertions(+), 13 deletions(-)
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-index 1c34aae52fdb..5625a48b1a3a 100644
+index 5625a48b1a3a..0e07615325f6 100644
 --- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
 +++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-@@ -160,6 +160,7 @@ struct epf_ntb {
- 	 */
- 	bool msi_doorbell;
- 	u32 spad_size;
-+	u32 spad_offset;
- 	u32 msix_table_offset;
+@@ -513,7 +513,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 	u32 spad_size, ctrl_size;
+ 	struct pci_epf *epf = ntb->epf;
+ 	struct device *dev = &epf->dev;
+-	u32 spad_count;
++	u32 spad_count, total_size;
+ 	void *base;
+ 	int i;
+ 	const struct pci_epc_features *epc_features = pci_epc_get_features(epf->epc,
+@@ -529,9 +529,11 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 			    ntb->db_count * PCI_MSIX_ENTRY_SIZE +
+ 			    BITS_TO_U64(ntb->db_count) * sizeof(u64);
+ 	}
+-	spad_size = 2 * spad_count * sizeof(u32);
++	if (check_mul_overflow(spad_count, (u32)(2 * sizeof(u32)), &spad_size) ||
++	    check_add_overflow(ctrl_size, spad_size, &total_size))
++		return -EOVERFLOW;
  
- 	enum pci_barno epf_ntb_bar[VNTB_BAR_NUM];
-@@ -541,6 +542,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
- 
- 	ctrl = ntb->reg;
- 	ctrl->spad_offset = ctrl_size;
-+	ntb->spad_offset = ctrl_size;
- 
- 	ctrl->spad_count = spad_count;
- 	ctrl->num_mws = ntb->num_mws;
-@@ -1565,21 +1567,26 @@ static int vntb_epf_link_enable(struct ntb_dev *ntb,
- static u32 vntb_epf_spad_read(struct ntb_dev *ndev, int idx)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	int off = ntb->reg->spad_offset, ct = ntb->reg->spad_count * sizeof(u32);
--	u32 val;
-+	u32 off = ntb->spad_offset;
-+	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
- 	void __iomem *base = (void __iomem *)ntb->reg;
- 
--	val = readl(base + off + ct + idx * sizeof(u32));
--	return val;
-+	if (idx < 0 || idx >= ntb->spad_count)
-+		return 0;
-+
-+	return readl(base + off + ct + idx * sizeof(u32));
- }
- 
- static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	struct epf_ntb_ctrl *ctrl = ntb->reg;
--	int off = ctrl->spad_offset, ct = ctrl->spad_count * sizeof(u32);
-+	u32 off = ntb->spad_offset;
-+	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
- 	void __iomem *base = (void __iomem *)ntb->reg;
- 
-+	if (idx < 0 || idx >= ntb->spad_count)
-+		return -EINVAL;
-+
- 	writel(val, base + off + ct + idx * sizeof(u32));
- 	return 0;
- }
-@@ -1587,22 +1594,24 @@ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
- static u32 vntb_epf_peer_spad_read(struct ntb_dev *ndev, int pidx, int idx)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	struct epf_ntb_ctrl *ctrl = ntb->reg;
--	int off = ctrl->spad_offset;
-+	u32 off = ntb->spad_offset;
- 	void __iomem *base = (void __iomem *)ntb->reg;
--	u32 val;
- 
--	val = readl(base + off + idx * sizeof(u32));
--	return val;
-+	if (idx < 0 || idx >= ntb->spad_count)
-+		return 0;
-+
-+	return readl(base + off + idx * sizeof(u32));
- }
- 
- static int vntb_epf_peer_spad_write(struct ntb_dev *ndev, int pidx, int idx, u32 val)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	struct epf_ntb_ctrl *ctrl = ntb->reg;
--	int off = ctrl->spad_offset;
-+	u32 off = ntb->spad_offset;
- 	void __iomem *base = (void __iomem *)ntb->reg;
- 
-+	if (idx < 0 || idx >= ntb->spad_count)
-+		return -EINVAL;
-+
- 	writel(val, base + off + idx * sizeof(u32));
- 	return 0;
- }
+-	base = pci_epf_alloc_space(epf, ctrl_size + spad_size,
++	base = pci_epf_alloc_space(epf, total_size,
+ 				   barno, epc_features, 0);
+ 	if (!base) {
+ 		dev_err(dev, "Config/Status/SPAD alloc region fail\n");
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
