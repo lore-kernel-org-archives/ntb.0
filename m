@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027877;
-	b=btrfvVS9Ooh+4is2mlI28zrOBKdoRYReAajiyR9/Q+Cd8Azu91qabuINgz4oVEYHeNHT
-	 LkAJKNmozIiGJulatgea3S3zDulcdevSQ8gsKE23PTtGunV96w9YnOJie/5iF6hNx+fwM
-	 bbwUGe0XwKYwDn2r8qxMiSbbL+Z7428h4Eeb8dDaW0TidzPI8AAie5ZNY3U/m06seqAP6
-	 L0nE5p1phLG89WvKHps6/N1Wc7Xs1nubar+fgwrK1FdneA8dPriAfghz6cs4le9E1JT7V
-	 h1/0niZoar9mcQ+mdKw5hE6SMW2DxC+Gq1pOQ5v52D46usfPk2Cvg4bJIMsqeBZL7Ug==
+	t=1798027893;
+	b=Qgbnfdr1e6UgXMhBIpGq2aQXciV6KUwUfA0rd+ouHyxAYsa4gAEPvE+mDagJ2HyRtg19
+	 dGdiAqTf018n3ObRu+dkhXFYN2E/XRG8MkiUXgWPNHQY6442nGtmNojCZ/hEYtU7+XqUg
+	 kj+o+q3AiMgj+iAaPgj762N42td7N2JUwMoiQLpE6LdGgEua28zeAInNHvDo9NuJtCxs4
+	 /Zz1X/IQQJ08jN900Bet08bWhdcAQrhsepozGeiNbHWoMLdxjYW1g0H12vgkI0yp3Q37f
+	 SKWV/WrB0GWpaaNoJvyCtA8cwFUjNzDyeLjRRdd/yBu5vmn3XLKg1qCHdq5b8zvtFvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SpDnoAmgaKKQUMOykNUU/CoKr2WIpWqwWwOzwWKz3uI=;
-	b=hfOC28WRAtpGWO/7iD3V92vTgNgOOzAXPmUva8B1Hax89albTGMaNeHMRLcA//IqVxqV
-	 dbYxt81FGMYkuLnjBM40IGnu7kCRY6/zEx0JzOFHbWvJ8HKXoHx8MsX/k7sZ/2dFksfLw
-	 HPG8FNdjyZSvn5GIf+rt/H7T+BfZGAAVSECMNRRmZTYp/4D2CaeYJEQ+DONOi1qUI2ihZ
-	 92xvBCXqNVbIIrxJKhXhHjlCYgljWh8+YMvrsfSduZ6KDU58IdYpqmdZDDQjL0YAoNYO1
-	 LPCQHGrijBAm4UoXDBXxzR9vH8wa1vz1miL9ZqfBfLBCM4LwZTYxUn4JNlngjZWuwwA==
+	bh=UHn7s9AFSinvRmPLydEVQu+/4DfIMc8LzzEFzrFlx94=;
+	b=jhPBjd/RmMMEZ+f/r4CARWiYXeMAWa87ptYGwvXf08cLJJL1DH/9SADJyrbb4vn/zQtz
+	 zjuwipTIDzM9od1+faC+DXX6vdN46IS0BUNKH4yts+BEa5LCwgmEfIyo05+9COavro8Ji
+	 zPibfX9VjDvxMRBXm5uVCqfXOqMku+evqcXTN+fZnLqwgUuLw+UzYoLpy3qmU+lCZkUvb
+	 S/LLvu7bZn1umIrQ67bj/14b2z0SyW+Zzb1Wi3YALzioXMotKCr7somtSIatgk1TL37xQ
+	 LNGVw7eZgNT2OaGKOx9siIXWoJgyMOV0/Gt9a/4khzh+d13WtzXb7CDydWsraGtiQcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPnGwFkT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyhEpR3E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4F1606A31A;
-	Wed, 23 Dec 2026 12:11:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84364606A31A;
+	Wed, 23 Dec 2026 12:11:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPnGwFkT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D78A1F000DA;
-	Wed, 23 Dec 2026 12:11:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyhEpR3E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54031F000DA;
+	Wed, 23 Dec 2026 12:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027877;
-	bh=SpDnoAmgaKKQUMOykNUU/CoKr2WIpWqwWwOzwWKz3uI=;
+	s=k20260515; t=1798027893;
+	bh=UHn7s9AFSinvRmPLydEVQu+/4DfIMc8LzzEFzrFlx94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PPnGwFkTKnez7X8qxfJA4axTQADiFxHbboH8ohlzcYGPEe7VaGlD02qTiejSi1w6u
-	 p9WxXxmoNGytB0FuS5shJCG1UYY+rxk1dXoHfEQluMWqZ4K7iKhgAcF2Sa4XB9GlAS
-	 wzK8pyBlnrJioNmb9s8YDmJt23AQrxyY5CQ9GE0vmHuPXQ3fKSID5yZQH1DnG1Q4qj
-	 h5YUedlqu/8VyBs1+brzOGun+R4qx/VA7avl/w+T1q9WaJCa12nQaIWIWJb1+GQLWR
-	 nWejdcbnrAxerFxGAJwxmE74QfIFFrDum8VycQWp+SB+AzG7Hq1UVf9T6islYRSNIK
-	 LrF24EVZOoLuA==
+	b=OyhEpR3E2ZuLRj4dZUKaDbSu7d4UM7vRzJvQOVw+zKFgQ4bbaqoC592YcwLdRMDqB
+	 lMwcxUPML/sAbEIhJS65yOC/MBEkmiGD4NsvwmSLb8lg5gwaItmVucWrmxVk387Axl
+	 xlzMrkG0Y+lP+Vl+xGvkr1M/va1LLrPUf1qf+1itjsnhD6JOZItnQ1oCdD6+mFrZ6r
+	 oQ7IuQrb9SEGu6PG47X3Z5ItopW1T8LmC34HKxcWoRJkiZLC8YEZ5Af4GFBQ+8SMr2
+	 YJKPWLq0OQeiQcIrPOyjU3kDwzVZtzpyUspHAJbaIXP4j0BazdwrhlLfQYlbQEpKnu
+	 azBP/cvwMrGuw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jon Mason <jdmason@kudzu.us>,
@@ -50,13 +50,16 @@ To: lee@kernel.org,
 	Frank Li <Frank.Li@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Koichiro Den <den@valinux.co.jp>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	ntb@lists.linux.dev,
 	linux-pci@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/4] PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and bounds-check scratchpad index
-Date: Wed, 23 Dec 2026 12:10:16 +0000
-Message-ID: <20261223121058.1406652-2-lee@kernel.org>
+Subject: [PATCH v3 2/4] PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across both EPC interfaces
+Date: Wed, 23 Dec 2026 12:10:17 +0000
+Message-ID: <20261223121058.1406652-3-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223121058.1406652-1-lee@kernel.org>
 References: <20261223121058.1406652-1-lee@kernel.org>
@@ -71,129 +74,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The vntb scratchpad accessors read spad_offset and spad_count back from
-the host-writable BAR control structure ntb->reg and do not validate
-idx against spad_count.  A malicious or buggy host can corrupt
-spad_offset or spad_count to trigger out-of-bounds MMIO reads and
-writes in the endpoint kernel.  Reading the configfs-backed
-ntb->spad_count directly can also race with concurrent configfs writes
-during bind.
+epf_ntb_epc_init_interface() queues cmd_handler for the primary
+interface before the secondary interface has been initialised, and
+epf_ntb_epc_cleanup() tears down the primary interface's BARs while the
+secondary interface's cmd_handler is still running and accessing the
+peer interface.
 
-Cache the allocated spad_offset and reg_spad_count in kernel-private
-struct epf_ntb when epf_ntb_config_spad_bar_alloc() allocates the BAR,
-read both immutable values from ntb instead of ntb->reg, and validate
-idx against ntb->reg_spad_count.
+Queue cmd_handler only after both interfaces have been initialised in
+epf_ntb_epc_init(), and cancel cmd_handler on both interfaces before
+tearing down either interface in epf_ntb_epc_cleanup().
 
-Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
-Closes: https://sashiko.dev/#/bug/linux-61194199-b0b2-45ef-945c-7fb07017d4d8
+Fixes: 8b821cf76150 ("PCI: endpoint: Add EP function driver to provide NTB functionality")
+Closes: https://sashiko.dev/#/bug/linux-d1200ff8-5e7d-4a30-a845-6fb489220d07
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Cache immutable reg_spad_count in struct epf_ntb alongside
-   spad_offset during BAR allocation and validate against it in all
-   four scratchpad accessors instead of reading configfs-backed
-   ntb->spad_count
- - Rebase onto latest linux-next
-
-v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/pci/endpoint/functions/pci-epf-vntb.c | 39 ++++++++++++-------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+v1 => v2:
+ - Drop redundant cancel_delayed_work_sync() from
+   epf_ntb_epc_cleanup_interface()
+ - Trim stale workqueue mention from epf_ntb_epc_init_interface()
+   kernel-doc
 
-diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-index 42a3e106c653..273e32bf5ad3 100644
---- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
-+++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
-@@ -160,6 +160,8 @@ struct epf_ntb {
- 	 */
- 	bool msi_doorbell;
- 	u32 spad_size;
-+	u32 spad_offset;
-+	u32 reg_spad_count;
- 	u32 msix_table_offset;
+ drivers/pci/endpoint/functions/pci-epf-ntb.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/pci/endpoint/functions/pci-epf-ntb.c b/drivers/pci/endpoint/functions/pci-epf-ntb.c
+index 75944729d434..b6aabc16b188 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-ntb.c
++++ b/drivers/pci/endpoint/functions/pci-epf-ntb.c
+@@ -1668,9 +1668,8 @@ static int epf_ntb_init_epc_bar(struct epf_ntb *ntb)
+  * @ntb: NTB device that facilitates communication between HOST1 and HOST2
+  * @type: PRIMARY interface or SECONDARY interface
+  *
+- * Wrapper to initialize a particular EPC interface and start the workqueue
+- * to check for commands from host. This function will write to the
+- * EP controller HW for configuring it.
++ * Wrapper to initialize a particular EPC interface. This function will
++ * write to the EP controller HW for configuring it.
+  */
+ static int epf_ntb_epc_init_interface(struct epf_ntb *ntb,
+ 				      enum pci_epc_interface_type type)
+@@ -1727,7 +1726,6 @@ static int epf_ntb_epc_init_interface(struct epf_ntb *ntb,
+ 	}
  
- 	enum pci_barno epf_ntb_bar[VNTB_BAR_NUM];
-@@ -543,8 +545,10 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 	INIT_DELAYED_WORK(&ntb->epc[type]->cmd_handler, epf_ntb_cmd_handler);
+-	queue_work(kpcintb_workqueue, &ntb->epc[type]->cmd_handler.work);
  
- 	ctrl = ntb->reg;
- 	ctrl->spad_offset = ctrl_size;
-+	ntb->spad_offset = ctrl_size;
- 
- 	ctrl->spad_count = spad_count;
-+	ntb->reg_spad_count = spad_count;
- 	ctrl->num_mws = ntb->num_mws;
- 	ntb->spad_size = spad_size;
- 
-@@ -1567,21 +1571,28 @@ static int vntb_epf_link_enable(struct ntb_dev *ntb,
- static u32 vntb_epf_spad_read(struct ntb_dev *ndev, int idx)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	int off = ntb->reg->spad_offset, ct = ntb->reg->spad_count * sizeof(u32);
--	u32 val;
-+	u32 off = ntb->spad_offset;
-+	u32 spad_count = ntb->reg_spad_count;
-+	size_t ct = (size_t)spad_count * sizeof(u32);
- 	void __iomem *base = (void __iomem *)ntb->reg;
- 
--	val = readl(base + off + ct + idx * sizeof(u32));
--	return val;
-+	if (idx < 0 || idx >= spad_count)
-+		return 0;
-+
-+	return readl(base + off + ct + idx * sizeof(u32));
- }
- 
- static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	struct epf_ntb_ctrl *ctrl = ntb->reg;
--	int off = ctrl->spad_offset, ct = ctrl->spad_count * sizeof(u32);
-+	u32 off = ntb->spad_offset;
-+	u32 spad_count = ntb->reg_spad_count;
-+	size_t ct = (size_t)spad_count * sizeof(u32);
- 	void __iomem *base = (void __iomem *)ntb->reg;
- 
-+	if (idx < 0 || idx >= spad_count)
-+		return -EINVAL;
-+
- 	writel(val, base + off + ct + idx * sizeof(u32));
  	return 0;
- }
-@@ -1589,22 +1600,24 @@ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
- static u32 vntb_epf_peer_spad_read(struct ntb_dev *ndev, int pidx, int idx)
+ 
+@@ -1761,7 +1759,6 @@ static void epf_ntb_epc_cleanup_interface(struct epf_ntb *ntb,
+ 	ntb_epc = ntb->epc[type];
+ 	if (!ntb_epc)
+ 		return;
+-	cancel_delayed_work_sync(&ntb_epc->cmd_handler);
+ 	epf_ntb_db_mw_bar_cleanup(ntb, type);
+ 	epf_ntb_peer_spad_bar_clear(ntb_epc);
+ 	epf_ntb_config_sspad_bar_clear(ntb_epc);
+@@ -1777,6 +1774,11 @@ static void epf_ntb_epc_cleanup(struct epf_ntb *ntb)
  {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	struct epf_ntb_ctrl *ctrl = ntb->reg;
--	int off = ctrl->spad_offset;
-+	u32 off = ntb->spad_offset;
- 	void __iomem *base = (void __iomem *)ntb->reg;
--	u32 val;
+ 	enum pci_epc_interface_type type;
  
--	val = readl(base + off + idx * sizeof(u32));
--	return val;
-+	if (idx < 0 || idx >= ntb->reg_spad_count)
-+		return 0;
++	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++) {
++		if (ntb->epc[type])
++			cancel_delayed_work_sync(&ntb->epc[type]->cmd_handler);
++	}
 +
-+	return readl(base + off + idx * sizeof(u32));
+ 	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++)
+ 		epf_ntb_epc_cleanup_interface(ntb, type);
  }
+@@ -1805,6 +1807,9 @@ static int epf_ntb_epc_init(struct epf_ntb *ntb)
+ 		}
+ 	}
  
- static int vntb_epf_peer_spad_write(struct ntb_dev *ndev, int pidx, int idx, u32 val)
- {
- 	struct epf_ntb *ntb = ntb_ndev(ndev);
--	struct epf_ntb_ctrl *ctrl = ntb->reg;
--	int off = ctrl->spad_offset;
-+	u32 off = ntb->spad_offset;
- 	void __iomem *base = (void __iomem *)ntb->reg;
- 
-+	if (idx < 0 || idx >= ntb->reg_spad_count)
-+		return -EINVAL;
++	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++)
++		queue_work(kpcintb_workqueue, &ntb->epc[type]->cmd_handler.work);
 +
- 	writel(val, base + off + idx * sizeof(u32));
  	return 0;
- }
+ 
+ err_init_type:
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
