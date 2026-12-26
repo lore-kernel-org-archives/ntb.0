@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798271698;
-	b=Wl2UOyPg26ph1qDFCcKmCsFNV7NvQY7wLvLO8qpBwPWP1n+16zrqj5nA13S5DfEzz8bw
-	 HABTbkOyazCX4T8ey5kOPh1pEpOc1RtVbv/gcqAC5uLrxOnE1k/FEthVtExukWLoXz5EN
-	 RUDvkziD1yWB5CDLmc8OrHk52wDi5EAa5ojH1clb6XBqgQykfx99UPweIxRUTXB8Laz+b
-	 doVy1Y7DPu83dHHLf1OV1T6ttFxIg7XSuzTwB5w5DVJ+D9wzeYP4bWNXRIDyS6A4KnVNs
-	 s6bstkXkqwuHgtUWkRSMrM/dnreYyg35McclZvoPKs95cvn8BPRlfbmiYW3571kEiyg==
+	t=1798271699;
+	b=Gto/gVC4lr+gECqXsq5gERZ11eam1PZQSQzVGE7u2QtOQPueOjY6NkbQt/A08iMG7e7N
+	 UfhAHhc7ZT4FCsSXz1ZS5pIJoain6Z6klKv+4UcIp+9UpgwzxP1mJViHFhDigmnzS0Psb
+	 N2cM4SYQKAasA3DEM6h7AYR6O+noLJTd8NlI5nvJsu1XJ5qTMuKyVL8ymWqMQHpZ0UkCN
+	 RpFy436dpPiZCw4Yjb6S2D0QX+F2JtQ/+Ex4/JmcMVYQhY5iD2WbkANii0QuQO44xCv5v
+	 1cgaa4cyjf/tvgpgfL1K8PEvkx8z+hcyAMo0VHXwQ/yKgsvHQ+Zi0RyFibKY9p9PwuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798271698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798271699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cKNO1DuhcKbNRQo55onoUK2KnZTIsnrzsayrp2egDes=;
-	b=q732fqb4Eus+tTcrSPSPCh28PCgMiQIsZjXN01RNg7flGQU41jNA+5giXDK7WNXcMvoO
-	 Va47xvcc9IEQuhqqFGcQNhttCBpOi8MMaugHswafK2XfOXoy29m7uouCzJHmbVkeqepbC
-	 hiqCXXIoNsqjosUbq+WeqJk95UYJZeuSjMeYNcuU+hoMSbOh4RaXZG6Ssir1HuyqjGGRZ
-	 nWalaj+0Adnqji84AcdcYma/m6QSXHn5tdMvphA2Ko68kocul0TqVuw8Sa7vUsmZxR6ek
-	 jNatvEoJIa3/CagydT8n5iEYu6VkoNzsN8D8vOZd6ioxh8irkDQQ4FpQVlPZDpYDFCQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=93JHsBe823Vuxh+vBKSipx0w6pVdisTWvdsQm1SvQwg=;
+	b=bM1yLMG0T6Z+e0GrDmEPUlTa24+ta/Db6ZVo+jBE9taNj2VNe8gzG9WfY/caOMO8Z024
+	 uQpsa7ZrpoT5MxKGUnVuLIbdMryOumz9SkZm4Va1fLpCkoY6f4XJf9wjGztimR4Lo8fCR
+	 6vI4fT8fWR7Y15zAV9w6+cFArT9YD/4w3MtE4yZBCpfhAAgbSTgtnjxn0RUuNzN4F2N/9
+	 axqDBMCy4MeO1UHxACrsIEOH2XrKcA7sNzKgOTWWrsHZI5d1/KDaVGsT8JaH9uP64UaDM
+	 Tav/vzwpIdnnkrJ8kUDmBzL+P8xUhBg+0iTcZIz25eiefAPuhtV8ppXuMu0yLThlu0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8LJptyd;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zppBjbHK;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF90606A31F
-	for <ntb@lists.linux.dev>; Sat, 26 Dec 2026 07:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF90606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE732606A324
+	for <ntb@lists.linux.dev>; Sat, 26 Dec 2026 07:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE732606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8LJptyd
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so3087937f8f.3
-        for <ntb@lists.linux.dev>; Fri, 25 Dec 2026 23:54:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zppBjbHK
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so33285785e9.2
+        for <ntb@lists.linux.dev>; Fri, 25 Dec 2026 23:54:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798271696; x=1798876496; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cKNO1DuhcKbNRQo55onoUK2KnZTIsnrzsayrp2egDes=;
-        b=z8LJptydjZjikZZ5HwhMupQNqK2rDwnvC0nIG6FVcPsbJ1Nrm9A3a82PelbfuiaGvu
-         RNuEsYY1b60yv22iGT+oMQ4CThIljEKdM1Hv6cokFQ+fGVC6nYVoH8NV/DDY1SgMewH2
-         i2IULp+cqbi3E9HLiDOFyj1BhkWc5tBBO0tVdBCKmrD7AVSt+Hfi2G5T8KGtQA0zvN8X
-         vBhMucqJ2NnLMyR3OBo5Lm4rwA9kpwXQNDKYjLvgiEfoYP6SBuItt4atCGuD0jdY6DsV
-         Su85cW33vkVWafR4yEb1ZIMP5FUyE9zW4eTE1VH2yfrdhmpSdc61rSePxLBDJhGtw0RJ
-         6f2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798271696; x=1798876496;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798271697; x=1798876497; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cKNO1DuhcKbNRQo55onoUK2KnZTIsnrzsayrp2egDes=;
-        b=zXisaka/tO7VGdom5Ll/mF5iIm09Qn6pshC5l6OxhNr7iF0fOr24A0SwqmSN5RX9XY
-         SZ2Q+VhQW7WgJmKWpVHXbxuT55lXOzR/IHnRd4jdTg2W3TmkJp6RNn1OFLAxCGtr7Nq3
-         ylaDY/oy2+VjJWdqUTjAapyRqCJW0nR3il6KEJcGXKcQ71plTdjFaiZ4IMRJ20WEiLOt
-         garOtg+nYbf3H12YF82pwzIfV/hJ5uzVaL86Qv+hBv1cMf4vNSb9NPl3Adv9QpJbL0rB
-         lVGvsEXOusQQgiAxrtfrQ3cFKwV+ZHM/T9eVUCDlGaE+nYv4QUmT7y2iImm2pnk81YKi
-         OS5Q==
-X-Forwarded-Encrypted: i=1; AL+hErGnPi9edw7jVnKsFJJ6L45ioHyuJGsQlqf8xiX/qv8JQf1nuY4tAmQzmTaUgYkZjc44uVw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGyNb4VtqO5gtMMs4uoi5VVFn6H+YCuUikr/UayklZ5TnNiWtNw
-	IKunytRduIBiG0739e86qb9ZapdsWzlatvScsDIRDLX2eQVOO6l0M94C
-X-Gm-Gg: AZFdTZeUWc5SPcPML4jadR2ENi6vRDBBJIcm7ePcucnOSb40WvEUvWvhAApyyhbwmuL
-	sDHbABbBvgkQK6dle8DC5hQ8uRrl47cad7/D0X30kQsI4+8fRELuyqNNOwyMpbuQCBJjqchLQmX
-	35/DvX98NIhcGmI/huvfhRxpR9ZN84D+iZ9bHUrJ0lOeVMT32unXV2QdwPM7OPwR9adJrHrqO2J
-	DEPKQsEoz13FNR1T+7S9oD4oB88FfTrru/r80p7EROu2iMM7RBmMSBxEDVZhNncN5ikVKIuY0pl
-	yVlsXYgkke2N0Il8OGVwZbH+b51/I9qpmJqOVw7uAHzGMOMN6Lcd4R6f1gu4CfSvhWAy7nAESho
-	N2fudsyiXVS7uxwBsiyjHLj2lWTXnn2l8smOnWQ4AADbkXbottr2zcU3D+JWI2zuNtIMPBqp7HL
-	phWsD7ulQKv7JCRn/WbV3JN0uVQDhOnPu81jHI1y3/fcTCz/rpWf8KpGSJ57K5tKNMgGs+4a5dG
-	xAtf3v9WzfJynqniaY7NTBg6QYgITIX7sjgcRKNJGFIYpyOdfiNw5p5pyuAPT47cMqfqMkw4CVp
-	KZwOTWT17SCcriDNPjcXUA6uY1Wf3Tkm8+79jjuEgQptULeKei++ypp6wtQkNPTwYGLLTONpuj0
-	u4XcV/vaPXE9/rHDYKxXLYSVHSfnFlQPedNoIRypu6B5gz9JBDdXP17fv165JpDdMotW2XcRgz0
-	GX+YATjr8wAh4X+u/BqsIIk7JWj5eNK2OlAls=
-X-Received: by 2002:a05:600c:83c4:b0:4bd:cf7e:566e with SMTP id 5b1f17b1804b1-4bdcf8c03e3mr216540295e9.15.1798271696102;
-        Fri, 25 Dec 2026 23:54:56 -0800 (PST)
+        bh=93JHsBe823Vuxh+vBKSipx0w6pVdisTWvdsQm1SvQwg=;
+        b=zppBjbHKkF4bmKNp4dBbkrd/XVmxRXJmAXtLiXLlJFBmfORlb5llk3gOmh7N6N5wPw
+         NMxnZ8VSKAG8M+bWd2pviUQWiq6ARNTaBPi6fTdUk/XhTLjo7aQ0qw1OUK7yTBvP8uYf
+         VsD6DPEMzqIJgN3Ubl0+Beic7iC8n+rwc4pUnLYBvWnMTFFD5WK6WtRTbhfvO1MnMiOG
+         6a/w2oIYEEfmWjK5Oi5xCv+RwRXJ4QJ4Oudg8W2c1l+Z/Z7YgVb8qFkObDZ8FxK+nJuk
+         DS9lCBET5nK6i/WgjAWp8S1UziNNLqzp921oV0k8zB1qagNWGUQyeuRt3oPuoHw1l3QC
+         S6lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798271697; x=1798876497;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=93JHsBe823Vuxh+vBKSipx0w6pVdisTWvdsQm1SvQwg=;
+        b=WfUMu+5dnGOf3JHHDKUkf7xia82kSE4N5SYTsnCvl0lF1HoGYobXHRtWtcHvcoKC5l
+         +tZiZTWSsZj9TnZ+OECeQtrdL/5bEDJiA2YW8KVX2ND5ruSv3f2qXX+PNE3D0ITNrVEh
+         PJ9Y9QEeRVptFqQSqvny5KenRrh54tDfu/gTXudB0+581WkO9X5d7FfqZy/m0tn7w6B5
+         b2MDfAh816AxcNDzeEjcrajrl6ycdXWpE92RvwNVVLibG7BKjIRLkQM2ZbjMOd88CRZI
+         6ckpc3wbXd6FzU1cUlWZNY3QJwz9RDxzr5L/q3AgKRu8RZXloPzGm5NGIDDQUjeeg4eA
+         Fa/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFnwPKwKDtgKhBJZ0FHuKlr7bzkADIe3NWQfzpGArdMc1k4/sItW8M83j8Gx12rc7Sz+KA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEqumlCNgt+y8fptWtPbWN58WR/VLyxjxtO75s5bzHoXmNReux+
+	jB4oEUbehZfs2NHxjJRZxlw/maUkiuPVt9Zoqm4yKTWJjabldffcI5wp
+X-Gm-Gg: AZFdTZfokfF3Kb3+lJk5yfhmCBwTTV9C076Avx6lHhW2OG3GuBgfHRb3LKxMDedHOts
+	8NUVNAOZSbHQgHzqZZov9Iq13oKP9qC75cmq0z99NK/wS78yJXSBBvNemmB2RARbsTsI4IwO7io
+	fWG09lGGp7w7hcxv+puzJR/6XMCL3y0jUFH4bc7xjf1lM+JBYOIr5/AH1Gww1DoOVFSCVYzr8ru
+	kMwrrQ43q2ivSIWfeclxYv9uiATLLrmNWZ8CyhyTG55C/yBO8hjsxnGyyK2/3q93ZAIF0FZvCnw
+	yUwkkd7jRrgaixr7KwBTrz7JcLOff3MuNcMbkLbfultSveyJ/vzSh466V7UIIpAiwaO6gbt1bcw
+	7kKsS2KwnqsGnb7UIBAAUwo61e5Qo5UlBammmbuepm/AYivOEW9TMqOMT5kx4ZvyPUSYOeAPLk1
+	pv/lLfsZzyyvDKDyVLYD1hFbexwwhVKevWDh3icb2fb57ryxYyV9HwqLH1SiLbxOusC8QzX+Wu/
+	WALf8itm0k113cHhFKOLVSBt/I8en614Bl3rLJJ+EAuAvJhkY82MDhmWePGsw0kkQQteOj7WJsN
+	9yI/p6el5LqpNT5FAKZQpXk1EiMG6TTwWNhTmpapxtUwG6O09hVDjxboZ0t3HxraKe/4WSoYYca
+	kWR4SMEzV1ybrJk5WKimWHMeXET3tikZXuiYHTF7Yrsg8+jqiubodF/Edqp1IvpbG+AUsXKH+EI
+	2r0i85tyA57FWFbLulzhQCG8OcZpqvY7PBsZjjwhIl9YnSnW49HC2kaRE=
+X-Received: by 2002:a05:600c:3e0e:b0:4bd:d23e:5aa3 with SMTP id 5b1f17b1804b1-4bdd23e5ed3mr214464735e9.15.1798271697212;
+        Fri, 25 Dec 2026 23:54:57 -0800 (PST)
 Received: from localhost.localdomain ([31.223.72.176])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm396521875e9.1.2026.12.25.23.54.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm396521875e9.1.2026.12.25.23.54.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 23:54:55 -0800 (PST)
+        Fri, 25 Dec 2026 23:54:56 -0800 (PST)
 From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 To: Jon Mason <jdmason@kudzu.us>,
 	Dave Jiang <dave.jiang@intel.com>,
@@ -88,10 +89,12 @@ Cc: Logan Gunthorpe <logang@deltatee.com>,
 	ntb@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] selftests: ntb: two fixes for ntb_test.sh
-Date: Sat, 26 Dec 2026 10:54:44 +0300
-Message-Id: <20261226075446.55545-1-kaynak.oguzhan0@gmail.com>
+Subject: [PATCH 1/2] selftests: ntb: wait for the MSI before checking the count
+Date: Sat, 26 Dec 2026 10:54:45 +0300
+Message-Id: <20261226075446.55545-2-kaynak.oguzhan0@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261226075446.55545-1-kaynak.oguzhan0@gmail.com>
+References: <20261226075446.55545-1-kaynak.oguzhan0@gmail.com>
 X-Mailing-List: ntb@lists.linux.dev
 List-Id: <ntb.lists.linux.dev>
 List-Post: <mailto:ntb@lists.linux.dev>
@@ -103,54 +106,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two small, independent fixes for the NTB selftest script, ntb_test.sh.
+msi_test() triggers an interrupt on the peer and reads the peer's
+irq<N>_occurrences once, right after. The trigger is a single
+iowrite32() to a memory window, a posted write, and the interrupt it
+causes is asynchronous. Nothing orders the read after the interrupt;
+only the time read_file() takes to start cat hides this. When the
+interrupt is later than that, the test fails with "MSI did not trigger
+the interrupt on the remote side!" although the interrupt arrives.
 
-Patch 1 makes the MSI test wait for the interrupt it triggered, instead
-of reading the count once and failing when the interrupt is a little
-late.
+Seen with a virtual NTB device in QEMU, in about 1 of 40 to 70 runs of
+the script, more often on a busy host. In a separate loop of 96000
+triggers, 175 interrupts came after the first read; none was lost. With
+only the MSI part of the script, in guests running in parallel on
+qemu-ntb [1], 9 of 300 runs failed without this change and 0 of 300 with
+it.
 
-Patch 2 fixes a typo in the check for -C. Because of it the exit trap
-was never installed, and after a failure the module in use stayed
-loaded.
+Poll the count until it changes, up to 100 times with 10 ms between the
+reads: about a second locally, longer when the reads go over ssh. An
+interrupt that does not arrive in that time still fails the test, and so
+does one that was already counted twice when the change is seen. A
+second interrupt that comes after that read is not noticed.
 
-The series is meant for Jon's NTB tree. It is based on ntb-next and
-applies without any other series, but see [2] below for the merge order.
+Written with an AI coding assistant (Claude).
 
-Tested only on a virtual NTB device in QEMU (qemu-ntb [3], both ends in
-one guest, Linux 7.3.6), not on real hardware. The script file is the
-same in 7.3.6 and in ntb-next. The -r option (remote host over ssh) was
-not tested.
+Fixes: 76ab785e7396 ("NTB: Add ntb_msi_test support to ntb_test")
+Link: https://github.com/oguzhankynk/qemu-ntb/tree/v1.3.0 # [1]
+Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+---
+ tools/testing/selftests/ntb/ntb_test.sh | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Two ntb_tool fixes that are already on the list matter for testing this:
-
- - Without "ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans
-   again" [1] the script stops with an error in its first memory window
-   test. The full runs (-p 20 -d) were done with [1] applied to
-   ntb_tool, and passed.
-
- - Without "ntb: ntb_tool: fix use-after-free of memory window debugfs
-   files on remove" [2] removing ntb_tool after such a failure oopses.
-   Today that happens at the start of the next run; with patch 2 it
-   happens when the failing run exits. With [2] applied, the failing run
-   removes the module cleanly.
-
-It would be best to have [2] in the tree before patch 2.
-
-[1] https://lore.kernel.org/ntb/20261201161658.6286-1-kaynak.oguzhan0@gmail.com/
-[2] https://lore.kernel.org/ntb/20261126031954.168544-1-kaynak.oguzhan0@gmail.com/
-[3] https://github.com/oguzhankynk/qemu-ntb/tree/v1.3.0
-
-AI (Claude) was used to write the patches and to write and run the tests.
-
-Oguzhan KAYNAK (2):
-  selftests: ntb: wait for the MSI before checking the count
-  selftests: ntb: fix the check for -C so that the exit trap is set
-
- tools/testing/selftests/ntb/ntb_test.sh | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-
-base-commit: 0aa2e6bc39f17e1199345aaf21278e3ea25e6036
+diff --git a/tools/testing/selftests/ntb/ntb_test.sh b/tools/testing/selftests/ntb/ntb_test.sh
+index 020137b61407..321fe0603169 100755
+--- a/tools/testing/selftests/ntb/ntb_test.sh
++++ b/tools/testing/selftests/ntb/ntb_test.sh
+@@ -455,7 +455,14 @@ function msi_test()
+ 	for ((i = 0; i < $CNT; i++)); do
+ 		START=$(read_file $REM/../irq${i}_occurrences)
+ 		write_file $i $LOC/trigger
+-		END=$(read_file $REM/../irq${i}_occurrences)
++
++		# The trigger is a posted write and the interrupt is
++		# asynchronous: poll for about a second (longer over ssh).
++		for ((j = 0; j < 100; j++)); do
++			END=$(read_file $REM/../irq${i}_occurrences)
++			[[ $END != $START ]] && break
++			sleep 0.01
++		done
+ 
+ 		if [[ $(($END - $START)) != 1 ]]; then
+ 			echo "MSI did not trigger the interrupt on the remote side!" >&2
 -- 
 2.34.1
 
