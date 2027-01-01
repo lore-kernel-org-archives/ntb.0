@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798307095;
-	b=sN4gvN99U0tiAWm//wXm4Xkw2icGeCqKwQfSJb5nuT6lN679+PISrBRYdkNam0cuPItg
-	 1H/fI+tV1QrMoREQMHGCF3ec4B/cokBM+ep8qJ6FdwSC1QCO+aTcJk4URCoOb4JBJU2bf
-	 wUeRZ4LSRr8D45qgH96+cIBVYmk/upLOlAPTLTzPeUjOoJ1pdkN1riU98UnqrLmMTi0Wv
-	 S41c9wzjREQGxg3FK/xgK+1uEdYR/52xgEISmsncRfdcO2XzZgFqfFG3ljTxTCvT/J2tD
-	 6WyFMgA5aZ6uMZCYsI7bY7AshsKJFPZI+jKKKHWjMfNEk8sI0bpFYEyeiygjK+wHqGA==
+	t=1798844043;
+	b=B5CVIZFSPLG7xaJTnu6QxwBUdsndGyELez0lvlh9OXY17tTRt1q+ccT6kn9YhT++L7Ct
+	 6lWanNSNrly1x3lEU6H/3+am4BptcCNx8NSbXG/bvVo2I6cAWigFHZYOyt+bljjDpaapQ
+	 YrY1aOGXmJ/cDtEbSnf6MFicanzBBEmq7ZWia2fZv/vdaBumsmyDVt2zFcHy/LGCH6ttr
+	 WiRxp7lXwbvAp0ev3WgpyWz8Y6LHTuH6JyUrSCy88i1ItLoc2JGnSTlFxJgi9CkxjGmSY
+	 brCS9Nuj+1kQH8ZPXxkAIWDjBUlKYhSql0ZNTFiwqyVanSXbDMROSexH1cVezBNryxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307095;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=JzrKuvZo9h+16QN/y1rm6lqkZ61+Xi5q0cZYtzZxH1Q=;
-	b=QffMvEWfz1NzmkHz9Prq6qV+IxW8pKLw+zyQLhg2afpYQ7HA12mij7r+laYS+TP6T1WB
-	 oQKRAMXiv3IUgcpDg66wNTqb0NJPD6pGBGajMHgTqaq8jjR8yFs4gcye8RzIBaza1u6zV
-	 SntCjj+9tKjDk8lVX73EI6jaN2Q4R2VlJ0bflxGu8dpaaHDAlVluxNY+7uIkkwUdALhNU
-	 jWnjFnkMfe0z0eE+MOSOiUl1CW/y2gwUiYlgcPrvXltV3QCf5PJB4MLTHXaQwBuGVAnxw
-	 IXOY2EmumgWAoU5AADpJ/tW+sLwjG2wK2cKThZewumLv8qC7sty2DQM2S2STcmIYCwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
+	b=bOuRFTzNqLWbujdAlTxG+o+UcDGz8TawV2inePJTPmA/RKPEWwyVbZQj+9Aauol4HR7i
+	 OrA9J6zk1GAXVo1gdWXWgiOZpAxLdBg5xvKlXs8ds6gPPxgFrVtbwYb5WgIGrEp5v2r+c
+	 2Mo/J3cp7WiYbi4Tgik1+Zxa0gD+46PefPsINubj7kx6zeEvdDDdZH5WkGi4J75+1br2Z
+	 JDMX5S0dWUHQK3Mmvbm39Q4+WKo6maiJUBUgCUlkizHvATMBQmotnd++hYMEdovMWWVnK
+	 Nq/hCd5h218i/6b+bQFAg05aZD7irJPHkfFFGVUN1vlqYIX/fuygCChsC/UU7i3I86g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fCeidkm7;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kudzu.us;
+	spf=pass smtp.mailfrom=kudzu.us;
+	dkim=pass header.d=kudzu.us header.i=@kudzu.us header.a=rsa-sha256 header.s=google header.b=iE415tNT;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD8E606A31F;
-	Sat, 26 Dec 2026 17:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD8E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E079E606A683
+	for <ntb@lists.linux.dev>; Fri,  1 Jan 2027 22:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E079E606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kudzu.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kudzu.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fCeidkm7
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2B0F74E41AD1;
-	Sat, 26 Dec 2026 17:44:51 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D900A608A6;
-	Sat, 26 Dec 2026 17:44:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 349E01155006C;
-	Sat, 26 Dec 2026 18:44:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798307089; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=JzrKuvZo9h+16QN/y1rm6lqkZ61+Xi5q0cZYtzZxH1Q=;
-	b=fCeidkm7fIM7mlgBvYF8jOvMOxz167yKJnFKA24+SLc2Btv6Okf6KxgYX12PiT41EksLZd
-	wkYmvei3tMencA8EVCEGPX+aPqNF8Y0nCEFKPAha2F83525/bghh5VNSE0oP9ojVqNU1WU
-	j3D07NfJuObBQc2a6NBoyi7jhgbcse0EODnVG5VXALHSY4FO5z2OMeOXQnmZKRFM0LBfiA
-	eE8nhbAdCIGvuwBO8T9YyMSticeB7UJi6CRqjCIcsWdU2gXIVn+G8OLF7kJmvuMQ0rLGwn
-	MN8TyWRqpahOyJ96D7qQ7NLlGq9/MwVKCmGCjamArxIDjIjl6ZaxFWWdorvpog==
-Message-ID: <89723e4c-6a61-4532-b3ee-90c7803175b6@bootlin.com>
-Date: Sat, 26 Dec 2026 18:44:44 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kudzu.us header.i=@kudzu.us header.a=rsa-sha256 header.s=google header.b=iE415tNT
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-560a9616537so73660011cf.3
+        for <ntb@lists.linux.dev>; Fri, 01 Jan 2027 14:54:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kudzu.us; s=google; t=1798844042; x=1799448842; darn=lists.linux.dev;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:date:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
+        b=iE415tNTOKTvzswyyQ0Uy403psh80VwzGfqFL59Khf/hqdUk9zzJPVrDLmV6O1wyru
+         +3IVwZsm4bGJROFHPGK+T9QQFUnKozvCMRg2hNCMTsgDCEGYMCXMHHJ49wk1UYd+tYgn
+         xSfHaX5wNkph7U7XsVlYf0cD/psuqw08aiQGoDCjMYnBG2V0mJ1p93SwHsfZ7Xn4zNXL
+         R6hY2eCPbcrtWcIcQ2Ojgi++7ywqxPTQOdDkcbMppHUKBNicOAtSu+YFLRFmaV4dxgU2
+         q/raCgDPGLJMyhsNpBLbFZHAINr/gzHEFp30apHfb+C1mhg+dscVVxSqf1Akiq8KH5BN
+         ZkHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798844042; x=1799448842;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
+        b=gwb8W1ouPOrj5NKebtO+uS8oiy7SH5vVu5hjlfVY3qr0emivfkXE/e7UEhN+oNzr/5
+         8oM3mFquDnTFkVPMneYUanhuGZ+aQUOWn5o7Fc3fZFCAPJegL8dgHXZEiiZ2raDqMP/b
+         jjXavrLinK56UomsmoNVbNB7y85Nj4lPfQaqn7URDsXUbA8m1tyRrv5gPK8Y6E2NoHQz
+         FNC7AjKthIzHpXz2nf6R7YksvcfF0oUPwbk90fZbOFwbBAqwPyFdfy2PIhrNbkkcZwlN
+         fbovZ3lrEcGkpcTh5NtXhkXBjcPJn7+ICMpB7QnhBXpKHYlpyexqtcPqPd94M4nzNB4Z
+         8P7A==
+X-Forwarded-Encrypted: i=1; AL+hErFOxcbmED1OJ8ZzjjAqT/F3y38x8af2MLUWVLwkNCOkk83ORVjASdnNoTEQMFW3Eu1KwjI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFCjk0ZOcKExDDxPLaCyum03lCmQfmeI2eySivUCJHCm+GVDdVP
+	phooXP4UMwYFz06CKp9g9CV/dW5cldZGSsN0LxBt0N+Ye8W4Ei8xq5JqPtVdBb3Maw==
+X-Gm-Gg: AZFdTZe2AB4SXVLWtlSGXowYD/llEF1qA98xyjxZ46FnxetbEVdRfBrVSH0MrzV/KlP
+	i6mAtbbBZ4RVbeHNa0H9JZ77pMOyH7O9VUvqOQSHcp+xT+TMCh0RTK8lGex4821BdiWlw1geBFK
+	edT4JPQf+dluV2oTuFV5qImvpoMsn5xmfKVP/84NsqUvVgC0cpUeSj+r3dx394SrOp/5ykkY5uC
+	xV8xUd1SjGm1TUzJaxIS4XFGh2TS7DjTcFOXiLnN0dCRzGJFjYiw0x8SuggLi4p9H7OZ7cMWeDY
+	xOUvjQOI9tpc0DTDYaOt4T5+t2r2NNmtSGoGYe9nG/90XucKVuWwWcMiZbo3mRAy5dc7YX+E5Lv
+	c8pUXyaeqqXPiuR/ewjTKEhkc42Lu9qMkqFS+VypdvDAUbXAIg8oB2D+xNRdz/YUyU3pmdqMLwy
+	u3B4F2gLi8WrW/gVmJ13JguDdZMcyaRW3+QIAp70J7/cXqHJt8Yu8ixOc/8ejQA9lSFcwAXcjuZ
+	Cpo/IziXCvJ91RwQxcf15YDv0s442vmpJ+nc3qHi+2ZDCfi5Ag7d1LZglEh4EqTCTa9FDsq7v1T
+	Ei1HEgVeqiWRgzZoiD5qpUQ82uD1jsIcs40Izwzs
+X-Received: by 2002:ac8:5756:0:b0:55d:2e60:886c with SMTP id d75a77b69052e-5608f458d31mr558690951cf.16.1798844041703;
+        Fri, 01 Jan 2027 14:54:01 -0800 (PST)
+Received: from localhost ([136.56.27.188])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm238389331cf.16.2027.01.01.14.54.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 14:54:01 -0800 (PST)
+From: Jon Mason <jdmason@kudzu.us>
+X-Google-Original-From: Jon Mason <jdm@athena.kudzu.us>
+Date: Fri, 1 Jan 2027 17:54:00 -0500
+To: torvalds@linux-foundation.org
+Cc: linux-kernel@vger.kernel.org, ntb@lists.linux.dev
+Subject: [GIT PULL] NTB bug fixes for 7.5
+Message-ID: <azguiP1HLrtJvPri@athena.kudzu.us>
 X-Mailing-List: ntb@lists.linux.dev
 List-Id: <ntb.lists.linux.dev>
 List-Post: <mailto:ntb@lists.linux.dev>
@@ -62,108 +94,79 @@ List-Unsubscribe: <mailto:ntb+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntb+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dmaengine: change dmaengine_get_unmap_data() first
- arg to dma_chan
-To: sashiko-reviews@lists.linux.dev, Frank.Li@oss.nxp.com,
- "open list:DMA GENERIC OFFLOAD ENGINE SUBSYSTEM"
- <dmaengine@vger.kernel.org>, "open list:NTB DRIVER CORE"
- <ntb@lists.linux.dev>
-Cc: imx@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org,
- Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
- <sashiko-outbox-173122@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-173122@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi,
+Hello Linus,
 
-On 10/15/26 18:01, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential issue(s) to consider:
-> - [High] dmaengine: Mismatched DMA device used for mapping and unmapping
-> - [High] dmaengine: NULL pointer dereference in dmaengine_get_dma_device() during mv_xor probe
-> --
-> 
-> commit 811fe2fcd19af9f3eb46610a12e2d1dc77b628e0
-> Author: Frank Li <Frank.Li@nxp.com>
-> 
-> dmaengine: change dmaengine_get_unmap_data() first arg to dma_chan
-> 
-> This commit modifies dmaengine_get_unmap_data() to accept a dma_chan
-> instead of a device pointer, automatically resolving the correct DMA device
-> for the channel. It updates various callers in the crypto, NTB, and DMA
-> test subsystems to match this new signature.
-> 
-> Link: https://lore.kernel.org/dmaengine/20260923-dmaengine_prep_dma_pq-v2-0-32ed65b8a9b4@nxp.com/
-> Link: https://lore.kernel.org/imx/b40fa0d7-fbd0-4ee8-b99c-781d08c18838@intel.com/T/#t
-> 
->> diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
->> --- a/crypto/async_tx/async_memcpy.c
->> +++ b/crypto/async_tx/async_memcpy.c
->> @@ -39,8 +39,8 @@
->>  	struct dma_async_tx_descriptor *tx = NULL;
->>  	struct dmaengine_unmap_data *unmap = NULL;
->>  
->> -	if (device)
->> -		unmap = dmaengine_get_unmap_data(device->dev, 2, GFP_NOWAIT);
->> +	if (chan)
->> +		unmap = dmaengine_get_unmap_data(chan, 2, GFP_NOWAIT);
-> 
-> [Severity: High]
-> Will this create a DMA API mapping mismatch for systems with per-channel IOMMUs?
-> 
-> The updated dmaengine_get_unmap_data() now sets unmap->dev using
-> dmaengine_get_dma_device(chan). If the channel supports a per-channel IOMMU,
-> this correctly resolves to the channel's specific device.
-> 
-> However, the memory mapping calls later in async_memcpy() still use the parent
-> device:
-> 
-> unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
->                               DMA_TO_DEVICE);
-> 
-> When the operation finishes, dmaengine_unmap() will attempt to unmap the
-> memory from unmap->dev (the child IOMMU device), while it was mapped to
-> device->dev (the parent device). This asymmetry can cause stranded IOMMU
-> mappings and invalid unmap page faults.
-> 
-> A similar mismatch appears in drivers/ntb/ntb_transport.c in
-> ntb_async_rx_submit(), which maps using device->dev instead of resolving
-> through the channel.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
->> --- a/drivers/dma/mv_xor.c
->> +++ b/drivers/dma/mv_xor.c
->> @@ -789,7 +789,7 @@
->>  		goto out;
->>  	}
->>  
->> -	unmap = dmaengine_get_unmap_data(dma_chan->device->dev, 2, GFP_KERNEL);
->> +	unmap = dmaengine_get_unmap_data(dma_chan, 2, GFP_KERNEL);
-> 
-> [Severity: High]
-> Does this introduce a NULL pointer dereference during device probe?
-> 
-> In the mv_xor driver, mv_chan_memcpy_self_test() is called during driver
-> initialization via mv_xor_channel_add(). This happens before the channel
-> is fully registered with the DMA core.
+Please consider pulling this tag for v7.5. It is all bug fixes, mostly
+Koichiro's series closing races, use-after-frees and a deadlock in
+ntb_transport link setup, cleanup and removal. The rest are smaller fixes
+to the EPF driver, the MSI library and the NTB test modules. All of the
+patches are in linux-next.
 
-Sashiko is right. This patch has reached net-next now through the various merges
-that are ongoing, and I can see in my CI setup that Marvell Armada 385 (Turris Omnia) and
-Marvell Armada 3720 (Espressobin) devices now fail to boot, stuck at "Starting Kernel...". 
+Also, my email should no longer be flagged as spam. Please let me know if
+this one was.
 
-I've bisected the issue down to this exact patch, and sashiko saw it before me :)
+Thanks,
+Jon
 
-The patch seems correct, the problem is that the Marvell DMA driver does some selftests
-at startup before registration.
 
-I'll try to send a fix in the coming days,
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-Maxime
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
+
+are available in the Git repository at:
+
+  https://github.com/jonmason/ntb tags/ntb-7.5
+
+for you to fetch changes up to ecdd9b5c6ac7c4d7a36b577c64ca48d3850b3a38:
+
+  ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again (2026-12-28 15:14:50 +0000)
+
+----------------------------------------------------------------
+NTB bug fixes for ntb_transport link setup, link cleanup and device
+removal, addressing several use-after-frees, races and a deadlock.
+Also, fix MW command handling in the EPF driver, error cleanup in the
+MSI library, and a use-after-free on remove in both ntb_tool and
+ntb_msi_test. Finally, restore hexadecimal address parsing in
+ntb_tool, which had broken the NTB selftest.
+
+----------------------------------------------------------------
+Avi Weiss (2):
+      NTB: epf: serialize memory window parameter writes
+      NTB: epf: propagate MW command errors while status is reliable
+
+Fan Wu (1):
+      NTB: ntb_msi_test: Cancel setup work on remove
+
+Koichiro Den (15):
+      NTB: ntb_transport: Remove the device debugfs directory
+      NTB: ntb_transport: Start TX offload thread after queue setup
+      NTB: ntb_transport: Make link setup flags atomic
+      NTB: ntb_transport: Avoid deadlock when cancelling link work
+      NTB: ntb_transport: Publish link state after QP setup
+      NTB: ntb_transport: Avoid losing QP link-up requests
+      NTB: ntb_transport: Clear link state before QP cleanup
+      NTB: ntb_transport: Stop QP work before freeing a queue
+      NTB: ntb_transport: Stop RX tasklet scheduling before freeing a queue
+      NTB: ntb_transport: Drain RX tasklets during link cleanup
+      NTB: ntb_transport: Wait for RX completions before resetting a QP
+      NTB: ntb_transport: Prepare remote RX info accesses for MW teardown
+      NTB: ntb_transport: Clear QP pointers when freeing an MW
+      NTB: ntb_transport: Abort link setup on QP MW allocation failure
+      NTB: ntb_transport: Remove clients before freeing transport resources
+
+Oguzhan KAYNAK (2):
+      ntb: ntb_tool: fix use-after-free of memory window debugfs files on remove
+      ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again
+
+zhang jiao (1):
+      NTB/msi: fix error cleanup mw index in ntb_msi_setup_mws()
+
+ drivers/ntb/hw/epf/ntb_hw_epf.c |  37 ++++--
+ drivers/ntb/msi.c               |   2 +-
+ drivers/ntb/ntb_transport.c     | 245 +++++++++++++++++++++++++++-------------
+ drivers/ntb/test/ntb_msi_test.c |   4 +-
+ drivers/ntb/test/ntb_tool.c     |  35 +++++-
+ 5 files changed, 233 insertions(+), 90 deletions(-)
